@@ -1,0 +1,195 @@
+/* ==========================================================================
+   REDISEÑO — capa editorial sobre pizarra.css
+   Tipografía: Bricolage Grotesque (títulos) + Source Sans 3 (texto)
+   Papel crema + tinta azul noche, sombras duras, sin cristal ni brillos.
+   Códigos de color de las vías: extrínseca coral, intrínseca turquesa, común dorado.
+   ========================================================================== */
+
+:root {
+  --ink: #14203a;
+  --ink-2: #1d2d52;
+  --paper: #f7f0df;
+  --paper-2: #efe5cc;
+  --rule: rgba(20, 32, 58, 0.18);
+  --sun: #f6b931;
+  --coral: #ee6b4d;
+  --turq: #17a99d;
+  --gold: #f2b632;
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --font-text: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-family: var(--font-text);
+  --font-mono: var(--font-display);
+  --bg-deep: #101a30;
+  --hard: 5px 5px 0 var(--ink);
+}
+
+html, body { font-family: var(--font-text); background: var(--bg-deep); }
+
+/* ---------- Intro y títulos de capítulo ---------- */
+.typewriter-text, .intro-cursor { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; color: var(--paper); }
+.typewriter-text { font-size: clamp(24px, 4vw, 44px); }
+.intro-cursor { color: var(--sun); }
+.intro-prompt { font-family: var(--font-text); font-weight: 600; font-size: 13px; letter-spacing: 0.18em; color: #aeb8cf; }
+
+/* ---------- Panel principal ---------- */
+.main-title { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; text-transform: none; font-size: clamp(30px, 4.6vw, 56px); text-shadow: none; color: var(--paper); line-height: 1.02; }
+.main-subtitle { font-family: var(--font-text); font-size: clamp(15px, 1.6vw, 19px); color: #c5cde0; max-width: 34ch; margin: 10px auto 0; line-height: 1.35; }
+.station-card, .recorrido-hero { border-radius: 6px !important; border: 4px solid var(--paper) !important; box-shadow: 8px 8px 0 var(--sun) !important; }
+.station-card img { border-radius: 2px !important; }
+.station-label, .station-label.recorrido-hero-label {
+  font-family: var(--font-display); font-weight: 800; font-size: 18px; letter-spacing: 0.02em; text-transform: none;
+  background: var(--sun); color: var(--ink); padding: 8px 26px; border-radius: 4px; border: 3px solid var(--ink); text-shadow: none; box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* ---------- Botón volver ---------- */
+.back-to-panel-btn {
+  background: var(--paper); color: var(--ink); border: 2.5px solid var(--ink); border-radius: 4px; box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--font-display); font-weight: 700; font-size: 13px; backdrop-filter: none;
+}
+.back-to-panel-btn:hover { background: var(--sun); color: var(--ink); border-color: var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+
+/* ---------- Personajes: etiqueta y llamada ---------- */
+.stage-character-item img, .stage-character-item:hover img { filter: drop-shadow(0 6px 0 rgba(20, 32, 58, 0.28)); }
+.stage-character-item:hover img { filter: drop-shadow(0 6px 0 rgba(246, 185, 49, 0.9)); }
+.stage-character-badge {
+  background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 3px; box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--font-display); font-weight: 700; font-size: 13px; letter-spacing: 0; backdrop-filter: none;
+}
+.callout-bubble {
+  background: var(--sun); border: 3px solid var(--ink); border-radius: 4px; box-shadow: 4px 4px 0 var(--ink); backdrop-filter: none; padding: 7px 18px 6px;
+  transform: rotate(-1.2deg);
+}
+.callout-title { font-family: var(--font-display); font-weight: 800; color: var(--ink); text-shadow: none; letter-spacing: 0.03em; font-size: clamp(15px, 2vw, 24px); line-height: 1.05; text-align: center; }
+.callout-arrow.dir-up, .callout-arrow.dir-right { filter: none; }
+.callout-arrow svg path { stroke: var(--paper) !important; }
+.callout-arrow svg polygon { fill: var(--paper) !important; }
+.callout-arrow svg { filter: drop-shadow(2px 2px 0 var(--ink)); }
+
+/* ---------- Panel de diálogo (novela visual) ---------- */
+#pizarra-narration-box {
+  bottom: 0; left: 0; transform: none; width: 100%;
+  background: var(--paper); color: var(--ink);
+  border: none; border-top: 5px solid var(--ink); border-radius: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+  padding: 26px max(24px, calc((100vw - 980px) / 2)) 16px;
+  gap: 12px;
+}
+#pizarra-narration-box::before {
+  content: ''; position: absolute; left: max(24px, calc((100vw - 980px) / 2)); top: -17px; width: 56px; height: 12px; background: var(--sun); border: 3px solid var(--ink); border-bottom: none;
+  display: none;
+}
+#pizarra-narration-box:hover { border-color: var(--ink); box-shadow: none; }
+.narration-text-content { font-family: var(--font-text); font-size: clamp(18px, 1.9vw, 23px); line-height: 1.5; letter-spacing: 0; color: var(--ink); min-height: 3.1em; font-weight: 500; }
+.narration-text-content strong, .narration-text-content b { color: #b8391f; text-shadow: none; letter-spacing: 0; font-weight: 700; }
+.narration-footer { border-top: 1.5px solid var(--rule); padding-top: 10px; }
+.narration-hint { font-family: var(--font-text); font-size: 13px; color: rgba(20, 32, 58, 0.62); letter-spacing: 0; }
+.narration-btn-row { gap: 8px; }
+.narration-nav-btn {
+  background: var(--ink); color: var(--paper); border: 2.5px solid var(--ink); border-radius: 4px; padding: 8px 22px;
+  font-family: var(--font-display); font-weight: 700; font-size: 15px; letter-spacing: 0;
+}
+.narration-nav-btn:hover:not(:disabled) { background: var(--sun); color: var(--ink); border-color: var(--ink); transform: none; }
+.narration-nav-btn.secondary { background: transparent; color: var(--ink); border-color: var(--ink); }
+.narration-nav-btn.secondary:hover:not(:disabled) { background: var(--paper-2); }
+#btn-narr-continue::after { content: ' \25B8'; }
+
+/* ---------- Botones de portada y final ---------- */
+.portada-btn, .final-btn {
+  font-family: var(--font-display); font-weight: 800; font-size: 18px; border: 3px solid var(--ink); border-radius: 4px; box-shadow: 4px 4px 0 var(--ink);
+  background: var(--sun); color: var(--ink);
+}
+.final-btn:not(.principal) { background: var(--paper); }
+.portada-btn:hover, .final-btn:hover { transform: translate(-1px, -1px); box-shadow: 6px 6px 0 var(--ink); }
+
+/* ---------- Tarjetas (personaje, hemostasia, factores) ---------- */
+#character-detail-modal { background: rgba(16, 26, 48, 0.82); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.modal-dialog-panel {
+  width: min(480px, 92vw); max-height: 90vh; overflow-y: auto;
+  background: var(--paper); color: var(--ink); border: 4px solid var(--ink); border-radius: 6px; box-shadow: 10px 10px 0 var(--sun); backdrop-filter: none; -webkit-backdrop-filter: none;
+  padding: 26px 26px 22px; align-items: stretch; text-align: left;
+}
+.modal-close-btn { background: var(--ink); color: var(--paper); border: none; border-radius: 3px; width: 30px; height: 30px; font-size: 20px; }
+.modal-close-btn:hover { background: var(--coral); color: var(--paper); }
+.modal-char-preview-box { height: auto; margin: 0 0 8px; justify-content: center; }
+.modal-char-preview-box img { max-height: 170px; filter: none; }
+.modal-char-title { font-family: var(--font-display); font-weight: 800; font-size: 26px; line-height: 1.05; letter-spacing: -0.01em; color: var(--ink); text-align: left; border-bottom: 3px solid var(--ink); padding-bottom: 10px; }
+.modal-char-ficha { max-height: 46vh; margin-top: 4px; }
+.ficha-nota { color: rgba(20, 32, 58, 0.7); font-family: var(--font-text); font-size: 14px; }
+.ficha-row { margin-top: 0; padding: 11px 0; border-bottom: 1px solid var(--rule); gap: 3px; }
+.ficha-k { font-family: var(--font-display); font-weight: 700; font-size: 16px; letter-spacing: 0; text-transform: none; color: var(--ink); display: flex; align-items: center; gap: 7px; }
+.ficha-v { font-family: var(--font-text); font-size: 16px; line-height: 1.4; color: rgba(20, 32, 58, 0.88); }
+.ficha-leyenda { border-top: none; color: rgba(20, 32, 58, 0.72); font-size: 13px; padding-top: 12px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+.ficha-mark { display: inline-block; width: 12px; height: 12px; flex: none; border: 2px solid var(--ink); }
+.ficha-mark.sang { background: var(--coral); border-radius: 50%; }
+.ficha-mark.tromb { background: var(--turq); border-radius: 2px; }
+.ficha-leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* ---------- Banners de vías / equilibrio ---------- */
+.path-badge, .path-badge.adaptativa, .path-badge.innata, .path-badge.clasica, .path-badge.alterna, .path-badge.lectinas, .path-badge.mieloide, .path-badge.linfoide {
+  background: var(--paper); border: 3px solid var(--ink); border-radius: 4px; box-shadow: 5px 5px 0 var(--ink); backdrop-filter: none; text-align: left;
+}
+.path-badge.innata { border-left: 14px solid var(--coral); }
+.path-badge.adaptativa { border-left: 14px solid var(--turq); }
+.path-title, .path-badge.adaptativa .path-title, .path-badge.innata .path-title { font-family: var(--font-display); font-weight: 800; color: var(--ink); text-shadow: none; text-transform: none; letter-spacing: -0.01em; font-size: clamp(19px, 2.2vw, 26px); }
+.path-desc { color: rgba(20, 32, 58, 0.85); font-family: var(--font-text); font-size: clamp(15px, 1.5vw, 18px); }
+
+/* ---------- Mapa de vías ---------- */
+.mapa-zona { background: var(--paper); border: 3px solid var(--ink); border-radius: 4px; box-shadow: 4px 4px 0 var(--ink); backdrop-filter: none; padding: 0 0 8px; overflow: hidden; }
+.mapa-zona.extrinseca, .mapa-zona.intrinseca, .mapa-zona.comun { box-shadow: 4px 4px 0 var(--ink); }
+.mapa-zona-titulo { font-family: var(--font-display); font-weight: 800; color: var(--ink) !important; padding: 5px 6px 4px; border-bottom: 3px solid var(--ink); font-size: 12px; letter-spacing: 0.02em; }
+.mapa-zona.extrinseca .mapa-zona-titulo { background: var(--coral); }
+.mapa-zona.intrinseca .mapa-zona-titulo { background: var(--turq); }
+.mapa-zona.comun .mapa-zona-titulo { background: var(--gold); }
+#pathway-map.big .mapa-zona { padding: 0 0 18px; border-radius: 6px; box-shadow: 8px 8px 0 var(--ink); }
+#pathway-map.big .mapa-zona-titulo { font-size: clamp(18px, 2.2vw, 28px); padding: 12px 14px 10px; }
+.mapa-zona-desc { color: rgba(20, 32, 58, 0.85); padding: 0 12px; }
+.mapa-icon span { color: var(--ink); font-family: var(--font-display); font-weight: 800; }
+.mapa-todas { background: var(--paper); border: 3px solid var(--ink); border-radius: 4px; color: var(--ink); font-family: var(--font-display); font-weight: 800; box-shadow: 4px 4px 0 var(--ink); }
+
+/* ---------- Tabla resumen ---------- */
+#summary-modal { background: rgba(16, 26, 48, 0.85); }
+.summary-panel { background: var(--paper); color: var(--ink); border: 4px solid var(--ink); border-radius: 6px; box-shadow: 10px 10px 0 var(--sun); }
+.summary-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(22px, 3vw, 32px); letter-spacing: -0.01em; border-bottom: 3px solid var(--ink); padding-bottom: 10px; margin-bottom: 4px; }
+#summary-table { font-family: var(--font-text); font-size: 16px; }
+#summary-table th { font-family: var(--font-display); color: var(--ink); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 2px solid var(--ink); }
+#summary-table td { border-bottom: 1px solid var(--rule); padding: 9px 8px; }
+#summary-table tr.inexistente td { color: rgba(20, 32, 58, 0.5); }
+#summary-modal .modal-close-btn { top: 14px; right: 14px; }
+
+/* ---------- Móvil ---------- */
+@media (max-width: 760px) {
+  .stage-character-item img { max-height: 38vh !important; max-width: 70vw !important; }
+  #pizarra-narration-box { padding: 18px 18px 12px; gap: 8px; }
+  .narration-text-content { font-size: 17px; line-height: 1.42; min-height: 5.8em; }
+  .narration-hint { display: none; }
+  .narration-footer { justify-content: flex-end; padding-top: 8px; }
+  .narration-nav-btn { padding: 9px 20px; }
+  .back-to-panel-btn { top: 12px; left: 12px; padding: 6px 12px; font-size: 12px; }
+  #pathway-map.mini { top: 52px; left: 10px; right: 10px; width: auto; }
+  #pathway-map.big { top: 56px; width: 94vw; }
+  #pathway-map.big .mapa-zonas { flex-direction: column; gap: 10px; }
+  #pathway-map.big .mapa-zona { padding-bottom: 6px; min-height: 0; box-shadow: 4px 4px 0 var(--ink); }
+  #pathway-map.big .mapa-iconos { min-height: 24px; margin-top: 2px; }
+  #pathway-map.big .mapa-zona-titulo { padding: 5px 10px 4px; font-size: 16px; }
+  #pathway-map.big .mapa-zona-desc { font-size: 13px; margin-top: 4px; line-height: 1.25; }
+  #pathway-map.big .mapa-icon { width: 54px; } #pathway-map.big .mapa-icon img { width: 48px; height: 48px; }
+  .mapa-zona-titulo { font-size: 10px; }
+  .mapa-icon { width: 34px; } .mapa-icon img { width: 30px; height: 30px; } .mapa-icon span { font-size: 10px; }
+  .mapa-zona { min-height: 0; }
+  .mapa-iconos { min-height: 36px; }
+  .two-paths-banner { margin-top: 70px; gap: 12px; padding: 0 12px; }
+  .path-badge { padding: 10px 14px; }
+  .portada-decor { top: 50%; }
+  .final-botones { top: 18%; }
+  .callout-title { font-size: 14px; }
+  .modal-dialog-panel { padding: 20px 18px; }
+  .stage-character-item[style*="left: 40%"] { left: 50% !important; }
+  .character-spotlight-callout[style*="left: 40%"] { left: 50% !important; }
+  .main-header { padding: 0 16px; }
+  #summary-table { table-layout: fixed; width: 100%; font-size: 14px; }
+  #summary-table th:nth-child(1) { width: 30%; } #summary-table th:nth-child(2) { width: 22%; }
+  #summary-table td, #summary-table th { padding: 7px 5px; overflow-wrap: anywhere; }
+  .summary-panel { padding: 18px 14px; }
+  #zoomed-stage-overlay.has-map .stage-character-item { margin-top: 70px; }
+  #zoomed-stage-overlay.has-map .character-spotlight-callout { margin-top: 70px; }
+  .mapa-todas { margin-top: 4px; padding: 2px 8px; }
+}

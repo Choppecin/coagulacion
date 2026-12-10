@@ -429,11 +429,11 @@ class PizarraEngine {
       banner.innerHTML = `
         <div class="path-badge innata">
           <div class="path-title">Falta algún factor</div>
-          <div class="path-desc">🩸 Sangramos de más (hemofilias)</div>
+          <div class="path-desc">Sangramos de más, como en las hemofilias</div>
         </div>
         <div class="path-badge adaptativa">
           <div class="path-title">Sobra o no se apaga</div>
-          <div class="path-desc">🧱 Coagulamos de más: trombos, infarto, ictus</div>
+          <div class="path-desc">Coagulamos de más: trombos, infarto, ictus</div>
         </div>`;
       this.stageDecorations.appendChild(banner);
     } else if (decoradoTipo === 'final') {
@@ -458,6 +458,7 @@ class PizarraEngine {
   // Mapa de las tres zonas (extrínseca / intrínseca / común) con los factores ya presentados
   renderizarMapa(m) {
     let el = document.getElementById('pathway-map');
+    this.zoomedOverlay.classList.toggle('has-map', !!m && !m.grande);
     if (!el) {
       el = document.createElement('div');
       el.id = 'pathway-map';
@@ -821,9 +822,10 @@ class PizarraEngine {
       if (f) {
         if (f.nota) html += `<div class="ficha-nota">${f.nota}</div>`;
         (f.items || []).forEach(it => {
-          html += `<div class="ficha-row"><span class="ficha-k">${it.ic ? it.ic + ' ' : ''}${it.k}</span><span class="ficha-v">${it.v}</span></div>`;
+          const marks = (it.ic || '').replace('🩸', '<i class="ficha-mark sang" title="sangrado"></i>').replace('🧱', '<i class="ficha-mark tromb" title="trombosis"></i>');
+          html += `<div class="ficha-row"><span class="ficha-k">${marks}${it.k}</span><span class="ficha-v">${it.v}</span></div>`;
         });
-        if (f.leyenda) html += `<div class="ficha-leyenda">${f.leyenda}</div>`;
+        if (f.leyenda) html += `<div class="ficha-leyenda"><span><i class="ficha-mark sang"></i>sangrado = falta o no funciona</span><span><i class="ficha-mark tromb"></i>trombosis = sobra o no se apaga</span></div>`;
       } else if (p.desc) {
         html = `<div class="ficha-row"><span class="ficha-v">${p.desc}</span></div>`;
       }
