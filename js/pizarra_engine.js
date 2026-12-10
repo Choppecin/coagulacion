@@ -874,10 +874,8 @@ class PizarraEngine {
       if (f) {
         if (f.nota) html += `<div class="ficha-nota">${f.nota}</div>`;
         (f.items || []).forEach(it => {
-          const marks = (it.ic || '').replace('🩸', '<i class="ficha-mark sang" title="sangrado"></i>').replace('🧱', '<i class="ficha-mark tromb" title="trombosis"></i>');
-          html += `<div class="ficha-row"><span class="ficha-k">${marks}${it.k}</span><span class="ficha-v">${it.v}</span></div>`;
+          html += `<div class="ficha-row"><span class="ficha-k">${it.k}</span><span class="ficha-v">${it.v}</span></div>`;
         });
-        if (f.leyenda) html += `<div class="ficha-leyenda"><span><i class="ficha-mark sang"></i>sangrado: el factor falta o no funciona</span><span><i class="ficha-mark tromb"></i>trombosis: sobra o no se apaga</span></div>`;
       } else if (p.desc) {
         html = `<div class="ficha-row"><span class="ficha-v">${p.desc}</span></div>`;
       }

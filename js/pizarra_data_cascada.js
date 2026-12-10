@@ -169,18 +169,15 @@ window.PIZARRA_DATA = {
       "items": [
         {
           "k": "Afibrinogenemia",
-          "v": "por una mutación hereditaria no hay nada de fibrinógeno. Sin fibrina no hay coágulo, así que hay sangrados graves desde que se nace, como el del cordón umbilical.",
-          "ic": "🩸"
+          "v": "por una mutación hereditaria no hay nada de fibrinógeno. Sin fibrina no hay coágulo, así que hay sangrados graves desde que se nace, como el del cordón umbilical."
         },
         {
           "k": "Disfibrinogenemia",
-          "v": "sí hay fibrinógeno, pero sale defectuoso y teje mal la red. Puede dar sangrados, trombosis o nada.",
-          "ic": "🩸🧱"
+          "v": "sí hay fibrinógeno, pero sale defectuoso y teje mal la red. Puede dar sangrados, trombosis o nada."
         },
         {
           "k": "CID (coagulación intravascular diseminada)",
-          "v": "la coagulación se enciende en todo el cuerpo a la vez (infecciones graves, traumatismos, complicaciones del parto) y gasta el fibrinógeno. Hay trombos y hemorragias al mismo tiempo.",
-          "ic": "🩸🧱"
+          "v": "la coagulación se enciende en todo el cuerpo a la vez (infecciones graves, traumatismos, complicaciones del parto) y gasta el fibrinógeno. Hay trombos y hemorragias al mismo tiempo."
         }
       ],
       "leyenda": "x"
@@ -196,18 +193,15 @@ window.PIZARRA_DATA = {
       "items": [
         {
           "k": "Déficit de protrombina",
-          "v": "rarísimo y hereditario. Hay poca trombina, con hematomas y sangrados de nariz, encías y tras cirugías.",
-          "ic": "🩸"
+          "v": "rarísimo y hereditario. Hay poca trombina, con hematomas y sangrados de nariz, encías y tras cirugías."
         },
         {
           "k": "Mutación G20210A",
-          "v": "el hígado fabrica más protrombina de la normal y se coagula de más. Aumenta el riesgo de trombosis venosa y embolia pulmonar.",
-          "ic": "🧱"
+          "v": "el hígado fabrica más protrombina de la normal y se coagula de más. Aumenta el riesgo de trombosis venosa y embolia pulmonar."
         },
         {
           "k": "Enfermedad hemorrágica del recién nacido",
-          "v": "los bebés nacen con poca vitamina K y la protrombina no funciona bien. Por eso se les pone vitamina K al nacer.",
-          "ic": "🩸"
+          "v": "los bebés nacen con poca vitamina K y la protrombina no funciona bien. Por eso se les pone vitamina K al nacer."
         }
       ],
       "leyenda": "x"
@@ -224,18 +218,15 @@ window.PIZARRA_DATA = {
       "items": [
         {
           "k": "CID por sepsis",
-          "v": "las bacterias hacen que aparezca factor tisular dentro de los vasos y la sangre coagula por todas partes.",
-          "ic": "🩸🧱"
+          "v": "las bacterias hacen que aparezca factor tisular dentro de los vasos y la sangre coagula por todas partes."
         },
         {
           "k": "Síndrome de Trousseau",
-          "v": "muchos tumores fabrican factor tisular y provocan trombos de repetición.",
-          "ic": "🧱"
+          "v": "muchos tumores fabrican factor tisular y provocan trombos de repetición."
         },
         {
           "k": "Infarto e ictus",
-          "v": "las placas de grasa de las arterias están cargadas de factor tisular. Si una se rompe, se forma un trombo que tapa la arteria.",
-          "ic": "🧱"
+          "v": "las placas de grasa de las arterias están cargadas de factor tisular. Si una se rompe, se forma un trombo que tapa la arteria."
         }
       ],
       "leyenda": "x"
@@ -251,13 +242,11 @@ window.PIZARRA_DATA = {
       "items": [
         {
           "k": "Transfusión masiva",
-          "v": "las bolsas de sangre llevan citrato, que secuestra el calcio. Si se ponen muchas seguidas, el calcio baja y el paciente sangra más.",
-          "ic": "🩸"
+          "v": "las bolsas de sangre llevan citrato, que secuestra el calcio. Si se ponen muchas seguidas, el calcio baja y el paciente sangra más."
         },
         {
           "k": "Hipocalcemia grave (por ejemplo, por hipoparatiroidismo)",
-          "v": "antes de que falle la coagulación fallan los músculos y el corazón, con calambres y arritmias.",
-          "ic": ""
+          "v": "antes de que falle la coagulación fallan los músculos y el corazón, con calambres y arritmias."
         }
       ],
       "leyenda": "x"
@@ -273,18 +262,15 @@ window.PIZARRA_DATA = {
       "items": [
         {
           "k": "Factor V Leiden",
-          "v": "una mutación impide que la proteína C lo apague. Es la causa hereditaria de trombosis más frecuente en Europa.",
-          "ic": "🧱"
+          "v": "una mutación impide que la proteína C lo apague. Es la causa hereditaria de trombosis más frecuente en Europa."
         },
         {
           "k": "Parahemofilia",
-          "v": "falta factor V. Hay sangrados de nariz, encías, reglas abundantes y tras cirugías.",
-          "ic": "🩸"
+          "v": "falta factor V. Hay sangrados de nariz, encías, reglas abundantes y tras cirugías."
         },
         {
           "k": "Déficit combinado de V y VIII",
-          "v": "falla la proteína que saca a los dos de la célula y bajan a la vez. Sangrados leves o moderados.",
-          "ic": "🩸"
+          "v": "falla la proteína que saca a los dos de la célula y bajan a la vez. Sangrados leves o moderados."
         }
       ],
       "leyenda": "x"
@@ -316,18 +302,15 @@ window.PIZARRA_DATA = {
       "items": [
         {
           "k": "Déficit congénito de VII",
-          "v": "el más frecuente de los déficits raros. Va de sangrados de nariz y reglas abundantes hasta hemorragias cerebrales.",
-          "ic": "🩸"
+          "v": "el más frecuente de los déficits raros. Va de sangrados de nariz y reglas abundantes hasta hemorragias cerebrales."
         },
         {
           "k": "Cirrosis",
-          "v": "el hígado fabrica menos factores, y el VII, que es el que menos dura, es el primero que baja.",
-          "ic": "🩸"
+          "v": "el hígado fabrica menos factores, y el VII, que es el que menos dura, es el primero que baja."
         },
         {
           "k": "Exceso de Sintrom",
-          "v": "este fármaco bloquea la vitamina K. Si la dosis se pasa, hay hemorragias, y por eso se controla con un análisis llamado INR.",
-          "ic": "🩸"
+          "v": "este fármaco bloquea la vitamina K. Si la dosis se pasa, hay hemorragias, y por eso se controla con un análisis llamado INR."
         }
       ],
       "leyenda": "x"
@@ -343,18 +326,15 @@ window.PIZARRA_DATA = {
       "items": [
         {
           "k": "Hemofilia A",
-          "v": "hereditaria y ligada al cromosoma X, por eso casi siempre la tienen hombres. Da sangrados dentro de las articulaciones y los músculos.",
-          "ic": "🩸"
+          "v": "hereditaria y ligada al cromosoma X, por eso casi siempre la tienen hombres. Da sangrados dentro de las articulaciones y los músculos."
         },
         {
           "k": "Enfermedad de von Willebrand",
-          "v": "el trastorno hemorrágico hereditario más frecuente. Sin su guardaespaldas, el VIII se destruye antes y hay sangrados de nariz, encías y reglas abundantes.",
-          "ic": "🩸"
+          "v": "el trastorno hemorrágico hereditario más frecuente. Sin su guardaespaldas, el VIII se destruye antes y hay sangrados de nariz, encías y reglas abundantes."
         },
         {
           "k": "Hemofilia A adquirida",
-          "v": "el cuerpo fabrica anticuerpos contra su propio VIII. Aparece en personas mayores o tras el parto, con grandes hematomas.",
-          "ic": "🩸"
+          "v": "el cuerpo fabrica anticuerpos contra su propio VIII. Aparece en personas mayores o tras el parto, con grandes hematomas."
         }
       ],
       "leyenda": "x"
@@ -370,18 +350,15 @@ window.PIZARRA_DATA = {
       "items": [
         {
           "k": "Hemofilia B",
-          "v": "hereditaria y ligada al cromosoma X, menos frecuente que la A pero con los mismos síntomas.",
-          "ic": "🩸"
+          "v": "hereditaria y ligada al cromosoma X, menos frecuente que la A pero con los mismos síntomas."
         },
         {
           "k": "Hemofilia B Leyden",
-          "v": "una variante que mejora sola tras la pubertad, porque la testosterona hace que se fabrique más factor IX.",
-          "ic": "🩸"
+          "v": "una variante que mejora sola tras la pubertad, porque la testosterona hace que se fabrique más factor IX."
         },
         {
           "k": "Portadoras con síntomas",
-          "v": "mujeres con un cromosoma X afectado que tienen el IX bajo y también sangran.",
-          "ic": "🩸"
+          "v": "mujeres con un cromosoma X afectado que tienen el IX bajo y también sangran."
         }
       ],
       "leyenda": "x"
@@ -397,18 +374,15 @@ window.PIZARRA_DATA = {
       "items": [
         {
           "k": "Déficit congénito de X",
-          "v": "muy raro y de los más graves, con sangrados en articulaciones y hemorragias cerebrales.",
-          "ic": "🩸"
+          "v": "muy raro y de los más graves, con sangrados en articulaciones y hemorragias cerebrales."
         },
         {
           "k": "Amiloidosis",
-          "v": "unas fibras de proteína anormal atrapan al factor X y lo sacan de la sangre.",
-          "ic": "🩸"
+          "v": "unas fibras de proteína anormal atrapan al factor X y lo sacan de la sangre."
         },
         {
           "k": "Exceso de anticoagulantes anti-Xa (rivaroxabán, apixabán)",
-          "v": "si se acumulan, dan hemorragias. Tienen un antídoto propio, el andexanet alfa.",
-          "ic": "🩸"
+          "v": "si se acumulan, dan hemorragias. Tienen un antídoto propio, el andexanet alfa."
         }
       ],
       "leyenda": "x"
@@ -424,13 +398,11 @@ window.PIZARRA_DATA = {
       "items": [
         {
           "k": "Hemofilia C",
-          "v": "hereditaria pero no ligada al sexo. Sangra sobre todo tras cirugías y extracciones de dientes.",
-          "ic": "🩸"
+          "v": "hereditaria pero no ligada al sexo. Sangra sobre todo tras cirugías y extracciones de dientes."
         },
         {
           "k": "Factor XI elevado",
-          "v": "tener mucho aumenta el riesgo de trombosis venosa e ictus.",
-          "ic": "🧱"
+          "v": "tener mucho aumenta el riesgo de trombosis venosa e ictus."
         }
       ],
       "leyenda": "x"
@@ -446,13 +418,11 @@ window.PIZARRA_DATA = {
       "items": [
         {
           "k": "Déficit de XII",
-          "v": "no da sangrados. Se descubre por casualidad en un análisis antes de una operación.",
-          "ic": ""
+          "v": "no da sangrados. Se descubre por casualidad en un análisis antes de una operación."
         },
         {
           "k": "Angioedema hereditario por factor XII",
-          "v": "el XII se activa de más y causa hinchazón de cara, labios y garganta.",
-          "ic": ""
+          "v": "el XII se activa de más y causa hinchazón de cara, labios y garganta."
         }
       ],
       "leyenda": "x"
@@ -468,13 +438,11 @@ window.PIZARRA_DATA = {
       "items": [
         {
           "k": "Déficit congénito de XIII",
-          "v": "la fibrina no se grapa y el coágulo se deshace. Sangra el cordón umbilical, cicatriza mal y puede haber hemorragias cerebrales. Los análisis habituales salen normales.",
-          "ic": "🩸"
+          "v": "la fibrina no se grapa y el coágulo se deshace. Sangra el cordón umbilical, cicatriza mal y puede haber hemorragias cerebrales. Los análisis habituales salen normales."
         },
         {
           "k": "Déficit adquirido de XIII",
-          "v": "se gasta en cirugías grandes o en una CID. Aparecen sangrados horas después de que la herida parecía cerrada.",
-          "ic": "🩸"
+          "v": "se gasta en cirugías grandes o en una CID. Aparecen sangrados horas después de que la herida parecía cerrada."
         }
       ],
       "leyenda": "x"
@@ -490,18 +458,15 @@ window.PIZARRA_DATA = {
       "items": [
         {
           "k": "Déficit de proteína C",
-          "v": "el freno no funciona y la sangre coagula de más. Da trombosis venosas en personas jóvenes.",
-          "ic": "🧱"
+          "v": "el freno no funciona y la sangre coagula de más. Da trombosis venosas en personas jóvenes."
         },
         {
           "k": "Púrpura fulminante del recién nacido",
-          "v": "cuando falta del todo, se forman trombos en la piel desde los primeros días de vida. Es muy grave.",
-          "ic": "🧱"
+          "v": "cuando falta del todo, se forman trombos en la piel desde los primeros días de vida. Es muy grave."
         },
         {
           "k": "Necrosis de la piel por Sintrom",
-          "v": "al empezar el tratamiento, la proteína C baja antes que los factores de la coagulación y se forman trombos en la piel.",
-          "ic": "🧱"
+          "v": "al empezar el tratamiento, la proteína C baja antes que los factores de la coagulación y se forman trombos en la piel."
         }
       ],
       "leyenda": "x"
@@ -936,18 +901,15 @@ window.PIZARRA_DATA = {
                                         "items": [
                                                 {
                                                         "k": "CID por sepsis",
-                                                        "v": "las bacterias hacen que aparezca factor tisular dentro de los vasos y la sangre coagula por todas partes.",
-                                                        "ic": "🩸🧱"
+                                                        "v": "las bacterias hacen que aparezca factor tisular dentro de los vasos y la sangre coagula por todas partes."
                                                 },
                                                 {
                                                         "k": "Síndrome de Trousseau",
-                                                        "v": "muchos tumores fabrican factor tisular y provocan trombos de repetición.",
-                                                        "ic": "🧱"
+                                                        "v": "muchos tumores fabrican factor tisular y provocan trombos de repetición."
                                                 },
                                                 {
                                                         "k": "Infarto e ictus",
-                                                        "v": "las placas de grasa de las arterias están cargadas de factor tisular. Si una se rompe, se forma un trombo que tapa la arteria.",
-                                                        "ic": "🧱"
+                                                        "v": "las placas de grasa de las arterias están cargadas de factor tisular. Si una se rompe, se forma un trombo que tapa la arteria."
                                                 }
                                         ],
                                         "leyenda": "x"
@@ -982,18 +944,15 @@ window.PIZARRA_DATA = {
                                         "items": [
                                                 {
                                                         "k": "CID por sepsis",
-                                                        "v": "las bacterias hacen que aparezca factor tisular dentro de los vasos y la sangre coagula por todas partes.",
-                                                        "ic": "🩸🧱"
+                                                        "v": "las bacterias hacen que aparezca factor tisular dentro de los vasos y la sangre coagula por todas partes."
                                                 },
                                                 {
                                                         "k": "Síndrome de Trousseau",
-                                                        "v": "muchos tumores fabrican factor tisular y provocan trombos de repetición.",
-                                                        "ic": "🧱"
+                                                        "v": "muchos tumores fabrican factor tisular y provocan trombos de repetición."
                                                 },
                                                 {
                                                         "k": "Infarto e ictus",
-                                                        "v": "las placas de grasa de las arterias están cargadas de factor tisular. Si una se rompe, se forma un trombo que tapa la arteria.",
-                                                        "ic": "🧱"
+                                                        "v": "las placas de grasa de las arterias están cargadas de factor tisular. Si una se rompe, se forma un trombo que tapa la arteria."
                                                 }
                                         ],
                                         "leyenda": "x"
@@ -1026,18 +985,15 @@ window.PIZARRA_DATA = {
                                         "items": [
                                                 {
                                                         "k": "Déficit congénito de VII",
-                                                        "v": "el más frecuente de los déficits raros. Va de sangrados de nariz y reglas abundantes hasta hemorragias cerebrales.",
-                                                        "ic": "🩸"
+                                                        "v": "el más frecuente de los déficits raros. Va de sangrados de nariz y reglas abundantes hasta hemorragias cerebrales."
                                                 },
                                                 {
                                                         "k": "Cirrosis",
-                                                        "v": "el hígado fabrica menos factores, y el VII, que es el que menos dura, es el primero que baja.",
-                                                        "ic": "🩸"
+                                                        "v": "el hígado fabrica menos factores, y el VII, que es el que menos dura, es el primero que baja."
                                                 },
                                                 {
                                                         "k": "Exceso de Sintrom",
-                                                        "v": "este fármaco bloquea la vitamina K. Si la dosis se pasa, hay hemorragias, y por eso se controla con un análisis llamado INR.",
-                                                        "ic": "🩸"
+                                                        "v": "este fármaco bloquea la vitamina K. Si la dosis se pasa, hay hemorragias, y por eso se controla con un análisis llamado INR."
                                                 }
                                         ],
                                         "leyenda": "x"
@@ -1071,18 +1027,15 @@ window.PIZARRA_DATA = {
                                         "items": [
                                                 {
                                                         "k": "Déficit congénito de VII",
-                                                        "v": "el más frecuente de los déficits raros. Va de sangrados de nariz y reglas abundantes hasta hemorragias cerebrales.",
-                                                        "ic": "🩸"
+                                                        "v": "el más frecuente de los déficits raros. Va de sangrados de nariz y reglas abundantes hasta hemorragias cerebrales."
                                                 },
                                                 {
                                                         "k": "Cirrosis",
-                                                        "v": "el hígado fabrica menos factores, y el VII, que es el que menos dura, es el primero que baja.",
-                                                        "ic": "🩸"
+                                                        "v": "el hígado fabrica menos factores, y el VII, que es el que menos dura, es el primero que baja."
                                                 },
                                                 {
                                                         "k": "Exceso de Sintrom",
-                                                        "v": "este fármaco bloquea la vitamina K. Si la dosis se pasa, hay hemorragias, y por eso se controla con un análisis llamado INR.",
-                                                        "ic": "🩸"
+                                                        "v": "este fármaco bloquea la vitamina K. Si la dosis se pasa, hay hemorragias, y por eso se controla con un análisis llamado INR."
                                                 }
                                         ],
                                         "leyenda": "x"
@@ -1115,13 +1068,11 @@ window.PIZARRA_DATA = {
                                         "items": [
                                                 {
                                                         "k": "Transfusión masiva",
-                                                        "v": "las bolsas de sangre llevan citrato, que secuestra el calcio. Si se ponen muchas seguidas, el calcio baja y el paciente sangra más.",
-                                                        "ic": "🩸"
+                                                        "v": "las bolsas de sangre llevan citrato, que secuestra el calcio. Si se ponen muchas seguidas, el calcio baja y el paciente sangra más."
                                                 },
                                                 {
                                                         "k": "Hipocalcemia grave (por ejemplo, por hipoparatiroidismo)",
-                                                        "v": "antes de que falle la coagulación fallan los músculos y el corazón, con calambres y arritmias.",
-                                                        "ic": ""
+                                                        "v": "antes de que falle la coagulación fallan los músculos y el corazón, con calambres y arritmias."
                                                 }
                                         ],
                                         "leyenda": "x"
@@ -1155,13 +1106,11 @@ window.PIZARRA_DATA = {
                                         "items": [
                                                 {
                                                         "k": "Transfusión masiva",
-                                                        "v": "las bolsas de sangre llevan citrato, que secuestra el calcio. Si se ponen muchas seguidas, el calcio baja y el paciente sangra más.",
-                                                        "ic": "🩸"
+                                                        "v": "las bolsas de sangre llevan citrato, que secuestra el calcio. Si se ponen muchas seguidas, el calcio baja y el paciente sangra más."
                                                 },
                                                 {
                                                         "k": "Hipocalcemia grave (por ejemplo, por hipoparatiroidismo)",
-                                                        "v": "antes de que falle la coagulación fallan los músculos y el corazón, con calambres y arritmias.",
-                                                        "ic": ""
+                                                        "v": "antes de que falle la coagulación fallan los músculos y el corazón, con calambres y arritmias."
                                                 }
                                         ],
                                         "leyenda": "x"
@@ -1194,18 +1143,15 @@ window.PIZARRA_DATA = {
                                         "items": [
                                                 {
                                                         "k": "Déficit congénito de X",
-                                                        "v": "muy raro y de los más graves, con sangrados en articulaciones y hemorragias cerebrales.",
-                                                        "ic": "🩸"
+                                                        "v": "muy raro y de los más graves, con sangrados en articulaciones y hemorragias cerebrales."
                                                 },
                                                 {
                                                         "k": "Amiloidosis",
-                                                        "v": "unas fibras de proteína anormal atrapan al factor X y lo sacan de la sangre.",
-                                                        "ic": "🩸"
+                                                        "v": "unas fibras de proteína anormal atrapan al factor X y lo sacan de la sangre."
                                                 },
                                                 {
                                                         "k": "Exceso de anticoagulantes anti-Xa (rivaroxabán, apixabán)",
-                                                        "v": "si se acumulan, dan hemorragias. Tienen un antídoto propio, el andexanet alfa.",
-                                                        "ic": "🩸"
+                                                        "v": "si se acumulan, dan hemorragias. Tienen un antídoto propio, el andexanet alfa."
                                                 }
                                         ],
                                         "leyenda": "x"
@@ -1239,18 +1185,15 @@ window.PIZARRA_DATA = {
                                         "items": [
                                                 {
                                                         "k": "Déficit congénito de X",
-                                                        "v": "muy raro y de los más graves, con sangrados en articulaciones y hemorragias cerebrales.",
-                                                        "ic": "🩸"
+                                                        "v": "muy raro y de los más graves, con sangrados en articulaciones y hemorragias cerebrales."
                                                 },
                                                 {
                                                         "k": "Amiloidosis",
-                                                        "v": "unas fibras de proteína anormal atrapan al factor X y lo sacan de la sangre.",
-                                                        "ic": "🩸"
+                                                        "v": "unas fibras de proteína anormal atrapan al factor X y lo sacan de la sangre."
                                                 },
                                                 {
                                                         "k": "Exceso de anticoagulantes anti-Xa (rivaroxabán, apixabán)",
-                                                        "v": "si se acumulan, dan hemorragias. Tienen un antídoto propio, el andexanet alfa.",
-                                                        "ic": "🩸"
+                                                        "v": "si se acumulan, dan hemorragias. Tienen un antídoto propio, el andexanet alfa."
                                                 }
                                         ],
                                         "leyenda": "x"
@@ -1283,18 +1226,15 @@ window.PIZARRA_DATA = {
                                         "items": [
                                                 {
                                                         "k": "Factor V Leiden",
-                                                        "v": "una mutación impide que la proteína C lo apague. Es la causa hereditaria de trombosis más frecuente en Europa.",
-                                                        "ic": "🧱"
+                                                        "v": "una mutación impide que la proteína C lo apague. Es la causa hereditaria de trombosis más frecuente en Europa."
                                                 },
                                                 {
                                                         "k": "Parahemofilia",
-                                                        "v": "falta factor V. Hay sangrados de nariz, encías, reglas abundantes y tras cirugías.",
-                                                        "ic": "🩸"
+                                                        "v": "falta factor V. Hay sangrados de nariz, encías, reglas abundantes y tras cirugías."
                                                 },
                                                 {
                                                         "k": "Déficit combinado de V y VIII",
-                                                        "v": "falla la proteína que saca a los dos de la célula y bajan a la vez. Sangrados leves o moderados.",
-                                                        "ic": "🩸"
+                                                        "v": "falla la proteína que saca a los dos de la célula y bajan a la vez. Sangrados leves o moderados."
                                                 }
                                         ],
                                         "leyenda": "x"
@@ -1328,18 +1268,15 @@ window.PIZARRA_DATA = {
                                         "items": [
                                                 {
                                                         "k": "Factor V Leiden",
-                                                        "v": "una mutación impide que la proteína C lo apague. Es la causa hereditaria de trombosis más frecuente en Europa.",
-                                                        "ic": "🧱"
+                                                        "v": "una mutación impide que la proteína C lo apague. Es la causa hereditaria de trombosis más frecuente en Europa."
                                                 },
                                                 {
                                                         "k": "Parahemofilia",
-                                                        "v": "falta factor V. Hay sangrados de nariz, encías, reglas abundantes y tras cirugías.",
-                                                        "ic": "🩸"
+                                                        "v": "falta factor V. Hay sangrados de nariz, encías, reglas abundantes y tras cirugías."
                                                 },
                                                 {
                                                         "k": "Déficit combinado de V y VIII",
-                                                        "v": "falla la proteína que saca a los dos de la célula y bajan a la vez. Sangrados leves o moderados.",
-                                                        "ic": "🩸"
+                                                        "v": "falla la proteína que saca a los dos de la célula y bajan a la vez. Sangrados leves o moderados."
                                                 }
                                         ],
                                         "leyenda": "x"
@@ -1412,18 +1349,15 @@ window.PIZARRA_DATA = {
                                         "items": [
                                                 {
                                                         "k": "Déficit de protrombina",
-                                                        "v": "rarísimo y hereditario. Hay poca trombina, con hematomas y sangrados de nariz, encías y tras cirugías.",
-                                                        "ic": "🩸"
+                                                        "v": "rarísimo y hereditario. Hay poca trombina, con hematomas y sangrados de nariz, encías y tras cirugías."
                                                 },
                                                 {
                                                         "k": "Mutación G20210A",
-                                                        "v": "el hígado fabrica más protrombina de la normal y se coagula de más. Aumenta el riesgo de trombosis venosa y embolia pulmonar.",
-                                                        "ic": "🧱"
+                                                        "v": "el hígado fabrica más protrombina de la normal y se coagula de más. Aumenta el riesgo de trombosis venosa y embolia pulmonar."
                                                 },
                                                 {
                                                         "k": "Enfermedad hemorrágica del recién nacido",
-                                                        "v": "los bebés nacen con poca vitamina K y la protrombina no funciona bien. Por eso se les pone vitamina K al nacer.",
-                                                        "ic": "🩸"
+                                                        "v": "los bebés nacen con poca vitamina K y la protrombina no funciona bien. Por eso se les pone vitamina K al nacer."
                                                 }
                                         ],
                                         "leyenda": "x"
@@ -1457,18 +1391,15 @@ window.PIZARRA_DATA = {
                                         "items": [
                                                 {
                                                         "k": "Déficit de protrombina",
-                                                        "v": "rarísimo y hereditario. Hay poca trombina, con hematomas y sangrados de nariz, encías y tras cirugías.",
-                                                        "ic": "🩸"
+                                                        "v": "rarísimo y hereditario. Hay poca trombina, con hematomas y sangrados de nariz, encías y tras cirugías."
                                                 },
                                                 {
                                                         "k": "Mutación G20210A",
-                                                        "v": "el hígado fabrica más protrombina de la normal y se coagula de más. Aumenta el riesgo de trombosis venosa y embolia pulmonar.",
-                                                        "ic": "🧱"
+                                                        "v": "el hígado fabrica más protrombina de la normal y se coagula de más. Aumenta el riesgo de trombosis venosa y embolia pulmonar."
                                                 },
                                                 {
                                                         "k": "Enfermedad hemorrágica del recién nacido",
-                                                        "v": "los bebés nacen con poca vitamina K y la protrombina no funciona bien. Por eso se les pone vitamina K al nacer.",
-                                                        "ic": "🩸"
+                                                        "v": "los bebés nacen con poca vitamina K y la protrombina no funciona bien. Por eso se les pone vitamina K al nacer."
                                                 }
                                         ],
                                         "leyenda": "x"
@@ -1531,13 +1462,11 @@ window.PIZARRA_DATA = {
                                         "items": [
                                                 {
                                                         "k": "Déficit de XII",
-                                                        "v": "no da sangrados. Se descubre por casualidad en un análisis antes de una operación.",
-                                                        "ic": ""
+                                                        "v": "no da sangrados. Se descubre por casualidad en un análisis antes de una operación."
                                                 },
                                                 {
                                                         "k": "Angioedema hereditario por factor XII",
-                                                        "v": "el XII se activa de más y causa hinchazón de cara, labios y garganta.",
-                                                        "ic": ""
+                                                        "v": "el XII se activa de más y causa hinchazón de cara, labios y garganta."
                                                 }
                                         ],
                                         "leyenda": "x"
@@ -1571,13 +1500,11 @@ window.PIZARRA_DATA = {
                                         "items": [
                                                 {
                                                         "k": "Déficit de XII",
-                                                        "v": "no da sangrados. Se descubre por casualidad en un análisis antes de una operación.",
-                                                        "ic": ""
+                                                        "v": "no da sangrados. Se descubre por casualidad en un análisis antes de una operación."
                                                 },
                                                 {
                                                         "k": "Angioedema hereditario por factor XII",
-                                                        "v": "el XII se activa de más y causa hinchazón de cara, labios y garganta.",
-                                                        "ic": ""
+                                                        "v": "el XII se activa de más y causa hinchazón de cara, labios y garganta."
                                                 }
                                         ],
                                         "leyenda": "x"
@@ -1610,13 +1537,11 @@ window.PIZARRA_DATA = {
                                         "items": [
                                                 {
                                                         "k": "Hemofilia C",
-                                                        "v": "hereditaria pero no ligada al sexo. Sangra sobre todo tras cirugías y extracciones de dientes.",
-                                                        "ic": "🩸"
+                                                        "v": "hereditaria pero no ligada al sexo. Sangra sobre todo tras cirugías y extracciones de dientes."
                                                 },
                                                 {
                                                         "k": "Factor XI elevado",
-                                                        "v": "tener mucho aumenta el riesgo de trombosis venosa e ictus.",
-                                                        "ic": "🧱"
+                                                        "v": "tener mucho aumenta el riesgo de trombosis venosa e ictus."
                                                 }
                                         ],
                                         "leyenda": "x"
@@ -1650,13 +1575,11 @@ window.PIZARRA_DATA = {
                                         "items": [
                                                 {
                                                         "k": "Hemofilia C",
-                                                        "v": "hereditaria pero no ligada al sexo. Sangra sobre todo tras cirugías y extracciones de dientes.",
-                                                        "ic": "🩸"
+                                                        "v": "hereditaria pero no ligada al sexo. Sangra sobre todo tras cirugías y extracciones de dientes."
                                                 },
                                                 {
                                                         "k": "Factor XI elevado",
-                                                        "v": "tener mucho aumenta el riesgo de trombosis venosa e ictus.",
-                                                        "ic": "🧱"
+                                                        "v": "tener mucho aumenta el riesgo de trombosis venosa e ictus."
                                                 }
                                         ],
                                         "leyenda": "x"
@@ -1689,18 +1612,15 @@ window.PIZARRA_DATA = {
                                         "items": [
                                                 {
                                                         "k": "Hemofilia B",
-                                                        "v": "hereditaria y ligada al cromosoma X, menos frecuente que la A pero con los mismos síntomas.",
-                                                        "ic": "🩸"
+                                                        "v": "hereditaria y ligada al cromosoma X, menos frecuente que la A pero con los mismos síntomas."
                                                 },
                                                 {
                                                         "k": "Hemofilia B Leyden",
-                                                        "v": "una variante que mejora sola tras la pubertad, porque la testosterona hace que se fabrique más factor IX.",
-                                                        "ic": "🩸"
+                                                        "v": "una variante que mejora sola tras la pubertad, porque la testosterona hace que se fabrique más factor IX."
                                                 },
                                                 {
                                                         "k": "Portadoras con síntomas",
-                                                        "v": "mujeres con un cromosoma X afectado que tienen el IX bajo y también sangran.",
-                                                        "ic": "🩸"
+                                                        "v": "mujeres con un cromosoma X afectado que tienen el IX bajo y también sangran."
                                                 }
                                         ],
                                         "leyenda": "x"
@@ -1734,18 +1654,15 @@ window.PIZARRA_DATA = {
                                         "items": [
                                                 {
                                                         "k": "Hemofilia B",
-                                                        "v": "hereditaria y ligada al cromosoma X, menos frecuente que la A pero con los mismos síntomas.",
-                                                        "ic": "🩸"
+                                                        "v": "hereditaria y ligada al cromosoma X, menos frecuente que la A pero con los mismos síntomas."
                                                 },
                                                 {
                                                         "k": "Hemofilia B Leyden",
-                                                        "v": "una variante que mejora sola tras la pubertad, porque la testosterona hace que se fabrique más factor IX.",
-                                                        "ic": "🩸"
+                                                        "v": "una variante que mejora sola tras la pubertad, porque la testosterona hace que se fabrique más factor IX."
                                                 },
                                                 {
                                                         "k": "Portadoras con síntomas",
-                                                        "v": "mujeres con un cromosoma X afectado que tienen el IX bajo y también sangran.",
-                                                        "ic": "🩸"
+                                                        "v": "mujeres con un cromosoma X afectado que tienen el IX bajo y también sangran."
                                                 }
                                         ],
                                         "leyenda": "x"
@@ -1778,18 +1695,15 @@ window.PIZARRA_DATA = {
                                         "items": [
                                                 {
                                                         "k": "Hemofilia A",
-                                                        "v": "hereditaria y ligada al cromosoma X, por eso casi siempre la tienen hombres. Da sangrados dentro de las articulaciones y los músculos.",
-                                                        "ic": "🩸"
+                                                        "v": "hereditaria y ligada al cromosoma X, por eso casi siempre la tienen hombres. Da sangrados dentro de las articulaciones y los músculos."
                                                 },
                                                 {
                                                         "k": "Enfermedad de von Willebrand",
-                                                        "v": "el trastorno hemorrágico hereditario más frecuente. Sin su guardaespaldas, el VIII se destruye antes y hay sangrados de nariz, encías y reglas abundantes.",
-                                                        "ic": "🩸"
+                                                        "v": "el trastorno hemorrágico hereditario más frecuente. Sin su guardaespaldas, el VIII se destruye antes y hay sangrados de nariz, encías y reglas abundantes."
                                                 },
                                                 {
                                                         "k": "Hemofilia A adquirida",
-                                                        "v": "el cuerpo fabrica anticuerpos contra su propio VIII. Aparece en personas mayores o tras el parto, con grandes hematomas.",
-                                                        "ic": "🩸"
+                                                        "v": "el cuerpo fabrica anticuerpos contra su propio VIII. Aparece en personas mayores o tras el parto, con grandes hematomas."
                                                 }
                                         ],
                                         "leyenda": "x"
@@ -1823,18 +1737,15 @@ window.PIZARRA_DATA = {
                                         "items": [
                                                 {
                                                         "k": "Hemofilia A",
-                                                        "v": "hereditaria y ligada al cromosoma X, por eso casi siempre la tienen hombres. Da sangrados dentro de las articulaciones y los músculos.",
-                                                        "ic": "🩸"
+                                                        "v": "hereditaria y ligada al cromosoma X, por eso casi siempre la tienen hombres. Da sangrados dentro de las articulaciones y los músculos."
                                                 },
                                                 {
                                                         "k": "Enfermedad de von Willebrand",
-                                                        "v": "el trastorno hemorrágico hereditario más frecuente. Sin su guardaespaldas, el VIII se destruye antes y hay sangrados de nariz, encías y reglas abundantes.",
-                                                        "ic": "🩸"
+                                                        "v": "el trastorno hemorrágico hereditario más frecuente. Sin su guardaespaldas, el VIII se destruye antes y hay sangrados de nariz, encías y reglas abundantes."
                                                 },
                                                 {
                                                         "k": "Hemofilia A adquirida",
-                                                        "v": "el cuerpo fabrica anticuerpos contra su propio VIII. Aparece en personas mayores o tras el parto, con grandes hematomas.",
-                                                        "ic": "🩸"
+                                                        "v": "el cuerpo fabrica anticuerpos contra su propio VIII. Aparece en personas mayores o tras el parto, con grandes hematomas."
                                                 }
                                         ],
                                         "leyenda": "x"
@@ -1861,18 +1772,15 @@ window.PIZARRA_DATA = {
                                         "items": [
                                                 {
                                                         "k": "Hemofilia A",
-                                                        "v": "hereditaria y ligada al cromosoma X, por eso casi siempre la tienen hombres. Da sangrados dentro de las articulaciones y los músculos.",
-                                                        "ic": "🩸"
+                                                        "v": "hereditaria y ligada al cromosoma X, por eso casi siempre la tienen hombres. Da sangrados dentro de las articulaciones y los músculos."
                                                 },
                                                 {
                                                         "k": "Enfermedad de von Willebrand",
-                                                        "v": "el trastorno hemorrágico hereditario más frecuente. Sin su guardaespaldas, el VIII se destruye antes y hay sangrados de nariz, encías y reglas abundantes.",
-                                                        "ic": "🩸"
+                                                        "v": "el trastorno hemorrágico hereditario más frecuente. Sin su guardaespaldas, el VIII se destruye antes y hay sangrados de nariz, encías y reglas abundantes."
                                                 },
                                                 {
                                                         "k": "Hemofilia A adquirida",
-                                                        "v": "el cuerpo fabrica anticuerpos contra su propio VIII. Aparece en personas mayores o tras el parto, con grandes hematomas.",
-                                                        "ic": "🩸"
+                                                        "v": "el cuerpo fabrica anticuerpos contra su propio VIII. Aparece en personas mayores o tras el parto, con grandes hematomas."
                                                 }
                                         ],
                                         "leyenda": "x"
@@ -1905,18 +1813,15 @@ window.PIZARRA_DATA = {
                                         "items": [
                                                 {
                                                         "k": "Afibrinogenemia",
-                                                        "v": "por una mutación hereditaria no hay nada de fibrinógeno. Sin fibrina no hay coágulo, así que hay sangrados graves desde que se nace, como el del cordón umbilical.",
-                                                        "ic": "🩸"
+                                                        "v": "por una mutación hereditaria no hay nada de fibrinógeno. Sin fibrina no hay coágulo, así que hay sangrados graves desde que se nace, como el del cordón umbilical."
                                                 },
                                                 {
                                                         "k": "Disfibrinogenemia",
-                                                        "v": "sí hay fibrinógeno, pero sale defectuoso y teje mal la red. Puede dar sangrados, trombosis o nada.",
-                                                        "ic": "🩸🧱"
+                                                        "v": "sí hay fibrinógeno, pero sale defectuoso y teje mal la red. Puede dar sangrados, trombosis o nada."
                                                 },
                                                 {
                                                         "k": "CID (coagulación intravascular diseminada)",
-                                                        "v": "la coagulación se enciende en todo el cuerpo a la vez (infecciones graves, traumatismos, complicaciones del parto) y gasta el fibrinógeno. Hay trombos y hemorragias al mismo tiempo.",
-                                                        "ic": "🩸🧱"
+                                                        "v": "la coagulación se enciende en todo el cuerpo a la vez (infecciones graves, traumatismos, complicaciones del parto) y gasta el fibrinógeno. Hay trombos y hemorragias al mismo tiempo."
                                                 }
                                         ],
                                         "leyenda": "x"
@@ -1950,18 +1855,15 @@ window.PIZARRA_DATA = {
                                         "items": [
                                                 {
                                                         "k": "Afibrinogenemia",
-                                                        "v": "por una mutación hereditaria no hay nada de fibrinógeno. Sin fibrina no hay coágulo, así que hay sangrados graves desde que se nace, como el del cordón umbilical.",
-                                                        "ic": "🩸"
+                                                        "v": "por una mutación hereditaria no hay nada de fibrinógeno. Sin fibrina no hay coágulo, así que hay sangrados graves desde que se nace, como el del cordón umbilical."
                                                 },
                                                 {
                                                         "k": "Disfibrinogenemia",
-                                                        "v": "sí hay fibrinógeno, pero sale defectuoso y teje mal la red. Puede dar sangrados, trombosis o nada.",
-                                                        "ic": "🩸🧱"
+                                                        "v": "sí hay fibrinógeno, pero sale defectuoso y teje mal la red. Puede dar sangrados, trombosis o nada."
                                                 },
                                                 {
                                                         "k": "CID (coagulación intravascular diseminada)",
-                                                        "v": "la coagulación se enciende en todo el cuerpo a la vez (infecciones graves, traumatismos, complicaciones del parto) y gasta el fibrinógeno. Hay trombos y hemorragias al mismo tiempo.",
-                                                        "ic": "🩸🧱"
+                                                        "v": "la coagulación se enciende en todo el cuerpo a la vez (infecciones graves, traumatismos, complicaciones del parto) y gasta el fibrinógeno. Hay trombos y hemorragias al mismo tiempo."
                                                 }
                                         ],
                                         "leyenda": "x"
@@ -2006,13 +1908,11 @@ window.PIZARRA_DATA = {
                                         "items": [
                                                 {
                                                         "k": "Déficit congénito de XIII",
-                                                        "v": "la fibrina no se grapa y el coágulo se deshace. Sangra el cordón umbilical, cicatriza mal y puede haber hemorragias cerebrales. Los análisis habituales salen normales.",
-                                                        "ic": "🩸"
+                                                        "v": "la fibrina no se grapa y el coágulo se deshace. Sangra el cordón umbilical, cicatriza mal y puede haber hemorragias cerebrales. Los análisis habituales salen normales."
                                                 },
                                                 {
                                                         "k": "Déficit adquirido de XIII",
-                                                        "v": "se gasta en cirugías grandes o en una CID. Aparecen sangrados horas después de que la herida parecía cerrada.",
-                                                        "ic": "🩸"
+                                                        "v": "se gasta en cirugías grandes o en una CID. Aparecen sangrados horas después de que la herida parecía cerrada."
                                                 }
                                         ],
                                         "leyenda": "x"
@@ -2046,13 +1946,11 @@ window.PIZARRA_DATA = {
                                         "items": [
                                                 {
                                                         "k": "Déficit congénito de XIII",
-                                                        "v": "la fibrina no se grapa y el coágulo se deshace. Sangra el cordón umbilical, cicatriza mal y puede haber hemorragias cerebrales. Los análisis habituales salen normales.",
-                                                        "ic": "🩸"
+                                                        "v": "la fibrina no se grapa y el coágulo se deshace. Sangra el cordón umbilical, cicatriza mal y puede haber hemorragias cerebrales. Los análisis habituales salen normales."
                                                 },
                                                 {
                                                         "k": "Déficit adquirido de XIII",
-                                                        "v": "se gasta en cirugías grandes o en una CID. Aparecen sangrados horas después de que la herida parecía cerrada.",
-                                                        "ic": "🩸"
+                                                        "v": "se gasta en cirugías grandes o en una CID. Aparecen sangrados horas después de que la herida parecía cerrada."
                                                 }
                                         ],
                                         "leyenda": "x"
@@ -2097,18 +1995,15 @@ window.PIZARRA_DATA = {
                                         "items": [
                                                 {
                                                         "k": "Déficit de proteína C",
-                                                        "v": "el freno no funciona y la sangre coagula de más. Da trombosis venosas en personas jóvenes.",
-                                                        "ic": "🧱"
+                                                        "v": "el freno no funciona y la sangre coagula de más. Da trombosis venosas en personas jóvenes."
                                                 },
                                                 {
                                                         "k": "Púrpura fulminante del recién nacido",
-                                                        "v": "cuando falta del todo, se forman trombos en la piel desde los primeros días de vida. Es muy grave.",
-                                                        "ic": "🧱"
+                                                        "v": "cuando falta del todo, se forman trombos en la piel desde los primeros días de vida. Es muy grave."
                                                 },
                                                 {
                                                         "k": "Necrosis de la piel por Sintrom",
-                                                        "v": "al empezar el tratamiento, la proteína C baja antes que los factores de la coagulación y se forman trombos en la piel.",
-                                                        "ic": "🧱"
+                                                        "v": "al empezar el tratamiento, la proteína C baja antes que los factores de la coagulación y se forman trombos en la piel."
                                                 }
                                         ],
                                         "leyenda": "x"
@@ -2142,18 +2037,15 @@ window.PIZARRA_DATA = {
                                         "items": [
                                                 {
                                                         "k": "Déficit de proteína C",
-                                                        "v": "el freno no funciona y la sangre coagula de más. Da trombosis venosas en personas jóvenes.",
-                                                        "ic": "🧱"
+                                                        "v": "el freno no funciona y la sangre coagula de más. Da trombosis venosas en personas jóvenes."
                                                 },
                                                 {
                                                         "k": "Púrpura fulminante del recién nacido",
-                                                        "v": "cuando falta del todo, se forman trombos en la piel desde los primeros días de vida. Es muy grave.",
-                                                        "ic": "🧱"
+                                                        "v": "cuando falta del todo, se forman trombos en la piel desde los primeros días de vida. Es muy grave."
                                                 },
                                                 {
                                                         "k": "Necrosis de la piel por Sintrom",
-                                                        "v": "al empezar el tratamiento, la proteína C baja antes que los factores de la coagulación y se forman trombos en la piel.",
-                                                        "ic": "🧱"
+                                                        "v": "al empezar el tratamiento, la proteína C baja antes que los factores de la coagulación y se forman trombos en la piel."
                                                 }
                                         ],
                                         "leyenda": "x"
