@@ -608,7 +608,7 @@ window.PIZARRA_DATA = {
       titulo: "Los factores de coagulación",
       narracion: [
         // S00
-        "Me he tomado la licencia de explicar algo de la cascada de coagulación porque ya que puedo hacerlo interactivo es mucho más divertido y así aprendo más. Aún así la información pedida en el trabajo está toda.",
+        "Me he tomado la licencia de explicar algunas cosas alrededor de los factores de coagulación, pero nada más, porque ya que puedo hacerlo interactivo es mucho más divertido y así aprendo más. Aún así la información pedida en el trabajo está toda.",
         // S01
         "Imaginemos que nos cortamos con un folio. Un corte pequeñito, pero ya hemos roto un vaso sanguíneo, y por ahí se nos escapa la sangre.",
         "Para pararlo, el cuerpo pone en marcha la hemostasia: el conjunto de procesos que detienen una hemorragia. Tiene cuatro fases: la vasoconstricción, la hemostasia primaria, la hemostasia secundaria o coagulación y la fibrinólisis.",
@@ -616,7 +616,7 @@ window.PIZARRA_DATA = {
         // S02
         "Y aquí entran los protagonistas de hoy: los factores de coagulación. Son proteínas del plasma (casi todas) que convierten ese chicle en algo resistente.",
         "Hay 13 diferentes. Son los siguientes.",
-        "Casi todos se fabrican en el hígado y circulan dormidos, como zimógenos, para no coagular sin motivo. Cuando se activan se les añade una «a»: el X activado es el Xa.",
+        "Casi todos se fabrican en el hígado y circulan dormidos, como zimógenos, para no coagular sin motivo. Cuando se activan se les añade una \"a\": el X activado es el Xa.",
         // S03
         "Bueno, para saber dónde trabaja cada uno, nos basta un mapa con tres zonas: la vía extrínseca, que arranca con algo de fuera de la sangre, la vía intrínseca, que arranca con algo de dentro, y la vía común, donde las dos se juntan para fabricar la fibrina. Y todo ocurre sobre la superficie de las plaquetas activadas, en la herida.",
         // S04
