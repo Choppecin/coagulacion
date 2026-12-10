@@ -1,39 +1,282 @@
 /**
- * PIZARRA_DATA.JS — La coagulación sanguínea: la obra de urgencia (C01–C16, 37 líneas)
- * Mismo motor que "El sistema inmunitario"; pasos[i] se sincroniza con narracion[i].
+ * PIZARRA_DATA.JS — Los factores de coagulación (guion final S00–S19)
+ * pasos[i] se sincroniza con narracion[i]. Texto de narración verbatim de GUION_FINAL.md.
  */
 
 window.PIZARRA_DATA = {
   ASSETS: {
-    "F01": "imagenes/fondos/F01_portada.png",
-    "F02": "imagenes/fondos/F02_nochebuena_cocina.png",
-    "F03": "imagenes/fondos/F03_vaso_roto.png",
-    "F04": "imagenes/fondos/F04_higado_fabrica.png",
-    "F05": "imagenes/fondos/F05_cruce_vias.png",
-    "F06": "imagenes/fondos/F06_laboratorio.png",
-    "F07": "imagenes/fondos/F07_obra_coagulo.png",
-    "F08": "imagenes/fondos/F08_ciudad_alarma_CID.png",
-    "F09": "imagenes/fondos/F09_vaso_reparado.png",
-    "P48": "imagenes/fondos/P48_vaso.png",
-    "P16": "imagenes/assets/P16_globulo_rojo.png",
-    "P17": "imagenes/assets/P17_plaqueta.png",
-    "A01": "imagenes/assets/A01_fibrinogeno.png",
-    "A02": "imagenes/assets/A02_red_fibrina.png",
-    "A03": "imagenes/assets/A03_protrombina.png",
-    "A04": "imagenes/assets/A04_trombina.png",
-    "A05": "imagenes/assets/A05_factor_tisular.png",
-    "A06": "imagenes/assets/A06_calcio.png",
-    "A07": "imagenes/assets/A07_factorV.png",
-    "A08": "imagenes/assets/A08_factorVI.png",
-    "A09": "imagenes/assets/A09_factorVII.png",
-    "A10": "imagenes/assets/A10_factorVIII.png",
-    "A11": "imagenes/assets/A11_factorIX.png",
-    "A12": "imagenes/assets/A12_factorX.png",
-    "A13": "imagenes/assets/A13_factorXI.png",
-    "A14": "imagenes/assets/A14_factorXII.png",
-    "A15": "imagenes/assets/A15_factorXIII.png",
-    "A16": "imagenes/assets/A16_von_willebrand.png"
+  "F01": "imagenes/fondos/F01_portada.png",
+  "F03": "imagenes/fondos/F03_vaso_roto.png",
+  "F04": "imagenes/fondos/F04_higado_fabrica.png",
+  "F05": "imagenes/fondos/F05_cruce_vias.png",
+  "F06": "imagenes/fondos/F06_laboratorio.png",
+  "F07": "imagenes/fondos/F07_obra_coagulo.png",
+  "F09": "imagenes/fondos/F09_vaso_reparado.png",
+  "P16": "imagenes/assets/P16_globulo_rojo.png",
+  "P17": "imagenes/assets/P17_plaqueta.png",
+  "A01": "imagenes/assets/A01_fibrinogeno.png",
+  "A02": "imagenes/assets/A02_red_fibrina.png",
+  "A03": "imagenes/assets/A03_protrombina.png",
+  "A04": "imagenes/assets/A04_trombina.png",
+  "A05": "imagenes/assets/A05_factor_tisular.png",
+  "A06": "imagenes/assets/A06_calcio.png",
+  "A07": "imagenes/assets/A07_factorV.png",
+  "A08": "imagenes/assets/A08_factorVI.png",
+  "A09": "imagenes/assets/A09_factorVII.png",
+  "A10": "imagenes/assets/A10_factorVIII.png",
+  "A11": "imagenes/assets/A11_factorIX.png",
+  "A12": "imagenes/assets/A12_factorX.png",
+  "A13": "imagenes/assets/A13_factorXI.png",
+  "A14": "imagenes/assets/A14_factorXII.png",
+  "A15": "imagenes/assets/A15_factorXIII.png",
+  "A16": "imagenes/assets/A16_von_willebrand.png"
 },
+
+  // Mapa de zonas: en qué vía se coloca cada factor
+  MAPA: {
+  "I": {
+    "zona": "comun",
+    "img": "A01",
+    "rom": "I"
+  },
+  "II": {
+    "zona": "comun",
+    "img": "A03",
+    "rom": "II"
+  },
+  "III": {
+    "zona": "extrinseca",
+    "img": "A05",
+    "rom": "III"
+  },
+  "IV": {
+    "zona": "todas",
+    "img": "A06",
+    "rom": "IV"
+  },
+  "V": {
+    "zona": "comun",
+    "img": "A07",
+    "rom": "V"
+  },
+  "VII": {
+    "zona": "extrinseca",
+    "img": "A09",
+    "rom": "VII"
+  },
+  "VIII": {
+    "zona": "intrinseca",
+    "img": "A10",
+    "rom": "VIII"
+  },
+  "IX": {
+    "zona": "intrinseca",
+    "img": "A11",
+    "rom": "IX"
+  },
+  "X": {
+    "zona": "comun",
+    "img": "A12",
+    "rom": "X"
+  },
+  "XI": {
+    "zona": "intrinseca",
+    "img": "A13",
+    "rom": "XI"
+  },
+  "XII": {
+    "zona": "intrinseca",
+    "img": "A14",
+    "rom": "XII"
+  },
+  "XIII": {
+    "zona": "comun",
+    "img": "A15",
+    "rom": "XIII"
+  }
+},
+
+  // Minijuego S17
+  JUEGO: {
+  "zonas": [
+    {
+      "id": "extrinseca",
+      "nombre": "Vía extrínseca",
+      "desc": "Arranca con algo de fuera"
+    },
+    {
+      "id": "intrinseca",
+      "nombre": "Vía intrínseca",
+      "desc": "Arranca con algo de dentro"
+    },
+    {
+      "id": "comun",
+      "nombre": "Vía común",
+      "desc": "Aquí se fabrica la fibrina"
+    },
+    {
+      "id": "todas",
+      "nombre": "Todas las vías",
+      "desc": "Pega a los demás"
+    }
+  ],
+  "fichas": [
+    {
+      "key": "I",
+      "rom": "I",
+      "img": "A01",
+      "zona": "comun"
+    },
+    {
+      "key": "II",
+      "rom": "II",
+      "img": "A03",
+      "zona": "comun"
+    },
+    {
+      "key": "III",
+      "rom": "III",
+      "img": "A05",
+      "zona": "extrinseca"
+    },
+    {
+      "key": "IV",
+      "rom": "IV",
+      "img": "A06",
+      "zona": "todas"
+    },
+    {
+      "key": "V",
+      "rom": "V",
+      "img": "A07",
+      "zona": "comun"
+    },
+    {
+      "key": "VII",
+      "rom": "VII",
+      "img": "A09",
+      "zona": "extrinseca"
+    },
+    {
+      "key": "VIII",
+      "rom": "VIII",
+      "img": "A10",
+      "zona": "intrinseca"
+    },
+    {
+      "key": "IX",
+      "rom": "IX",
+      "img": "A11",
+      "zona": "intrinseca"
+    },
+    {
+      "key": "X",
+      "rom": "X",
+      "img": "A12",
+      "zona": "comun"
+    },
+    {
+      "key": "XI",
+      "rom": "XI",
+      "img": "A13",
+      "zona": "intrinseca"
+    },
+    {
+      "key": "XII",
+      "rom": "XII",
+      "img": "A14",
+      "zona": "intrinseca"
+    },
+    {
+      "key": "XIII",
+      "rom": "XIII",
+      "img": "A15",
+      "zona": "comun"
+    }
+  ]
+},
+
+  // Infografía resumen (S19)
+  RESUMEN: [
+  {
+    "rom": "I",
+    "nombre": "Fibrinógeno",
+    "via": "Vía común",
+    "que": "Los ladrillos del coágulo: la trombina lo convierte en fibrina."
+  },
+  {
+    "rom": "II",
+    "nombre": "Protrombina",
+    "via": "Vía común",
+    "que": "Forma dormida de la trombina, la jefa de la coagulación."
+  },
+  {
+    "rom": "III",
+    "nombre": "Factor tisular",
+    "via": "Vía extrínseca",
+    "que": "La alarma escondida: arranca la coagulación cuando la sangre lo toca."
+  },
+  {
+    "rom": "IV",
+    "nombre": "Calcio",
+    "via": "Todas las vías",
+    "que": "Velcro que pega los factores a la membrana de las plaquetas."
+  },
+  {
+    "rom": "V",
+    "nombre": "Proacelerina",
+    "via": "Vía común",
+    "que": "Cofactor: con el Xa forma la protrombinasa."
+  },
+  {
+    "rom": "VI",
+    "nombre": "No existe",
+    "via": "—",
+    "que": "Era el factor V activado y se retiró de la lista."
+  },
+  {
+    "rom": "VII",
+    "nombre": "Proconvertina",
+    "via": "Vía extrínseca",
+    "que": "Con el factor tisular activa al X."
+  },
+  {
+    "rom": "VIII",
+    "nombre": "Antihemofílico A",
+    "via": "Vía intrínseca",
+    "que": "Cofactor: con el IXa activa al X (tenasa)."
+  },
+  {
+    "rom": "IX",
+    "nombre": "Christmas",
+    "via": "Vía intrínseca",
+    "que": "Con el VIII activa al X."
+  },
+  {
+    "rom": "X",
+    "nombre": "Stuart-Prower",
+    "via": "Vía común",
+    "que": "Cruce de caminos: con el V forma la protrombinasa."
+  },
+  {
+    "rom": "XI",
+    "nombre": "Antecedente tromboplastínico",
+    "via": "Vía intrínseca",
+    "que": "Amplificador: activa al IX."
+  },
+  {
+    "rom": "XII",
+    "nombre": "Hageman",
+    "via": "Vía intrínseca",
+    "que": "Arranca la vía intrínseca por contacto y activa al XI."
+  },
+  {
+    "rom": "XIII",
+    "nombre": "Estabilizador de la fibrina",
+    "via": "Vía común",
+    "que": "Grapa la fibrina para que el coágulo sea firme."
+  }
+],
 
   ESTACIONES: [
     {
@@ -42,133 +285,84 @@ window.PIZARRA_DATA = {
       fila: 1,
       fondo: 'F01',
       faseNombre: 'Recorrido Completo',
-      titulo: 'Recorrido: La Coagulación Sanguínea',
+      titulo: 'Los factores de coagulación',
       narracion: [
-        // C01 El problema
-        "Esta es nuestra <strong>sangre</strong>, circulando por miles de kilómetros de vasos. Y tiene que cumplir una condición bastante contradictoria: ser <strong>líquida siempre</strong>… excepto justo cuando no.",
-        "Si coagula dentro del vaso, tenemos un <strong>trombo</strong>. Si no coagula cuando hay una herida, nos <strong>desangramos</strong>. El conjunto de mecanismos que mantiene este equilibrio se llama <strong>hemostasia</strong>: literalmente, \"parar la sangre\".",
-
-        // C02 El accidente
-        "Imaginemos que es <strong>Nochebuena</strong>, estás cortando jamón para quedar bien con la familia, y el cuchillo decide que tu dedo también es jamón.",
-        "Acabas de romper un vaso sanguíneo: ha <strong>reventado una tubería en mitad de la autopista</strong>. El cuerpo pone en marcha una <strong>obra de urgencia</strong>: cerrar el grifo, poner un tapón, echar cemento y, al final, desmontar la obra.",
-
-        // C03 Grifo y tapón
-        "Primero, <strong>vasoconstricción</strong>: el vaso se estrecha para que salga menos sangre. No arregla nada, pero compra tiempo.",
-        "Después llegan las <strong>plaquetas</strong>, que se pegan al colágeno de la pared rota gracias al <strong>factor de von Willebrand</strong>, una proteína que hace de <strong>velcro</strong>. Se activan, llaman a más plaquetas y forman el <strong>tapón plaquetario</strong>.",
-        "Pero ese tapón es blando, como tapar una fuga con <strong>plastilina</strong>. Hace falta <strong>cemento</strong>. Y aquí entran los <strong>factores de coagulación</strong>.",
-
-        // C04 El equipo
-        "Los <strong>factores de coagulación</strong> son proteínas del plasma fabricadas casi todas en el <strong>hígado</strong>. Circulan <strong>inactivas</strong>, como un cuchillo dentro de su funda; cuando se activan se les añade una <strong>\"a\"</strong> (el X pasa a ser <strong>Xa</strong>).",
-        "Se numeran del <strong>I al XIII</strong> por <strong>orden de descubrimiento</strong>, no de actuación. Y el <strong>factor VI no existe</strong>: resultó ser el factor V ya activado, así que quedó un asiento vacío que nadie se atreve a ocupar.",
-
-        // C05 La cascada
-        "Actúan en <strong>cascada</strong>: cada factor activado activa al siguiente. Y cada uno activa a cientos del siguiente: un <strong>esquema piramidal</strong>, pero legal y que además funciona. Es la <strong>amplificación</strong>.",
-        "Se explica con <strong>dos vías de entrada</strong>, la <strong>extrínseca</strong> y la <strong>intrínseca</strong>, que desembocan en una <strong>vía común</strong> con un solo objetivo: fabricar <strong>fibrina</strong>, el cemento.",
-
-        // C06 Vía extrínseca
-        "Todo empieza con el <strong>factor III</strong> o <strong>factor tisular</strong>. No está en la sangre, sino en las células de fuera del vaso: es la <strong>alarma de incendios detrás del cristal</strong>. Solo la sangre lo toca cuando el vaso se rompe.",
-        "Entonces se une al <strong>factor VII</strong> (proconvertina) y juntos forman la <strong>chispa</strong> que activa al <strong>factor X</strong>. El VII es el que menos dura en sangre, por eso es el primero en caer con el <strong>Sintrom</strong> o sin vitamina K.",
-
-        // C07 El calcio
-        "El <strong>factor IV</strong> es el <strong>calcio</strong>, y sale en todas las escenas: hace de <strong>pegamento</strong> entre los factores y la membrana de las plaquetas.",
-        "Por eso los <strong>tubos de análisis</strong> de coagulación (tapón azul) llevan <strong>citrato</strong>, que secuestra el calcio: es quitarle las pilas a la cascada para que la sangre no coagule en el tubo.",
-
-        // C08 Vía intrínseca
-        "La <strong>vía intrínseca</strong> empieza con el <strong>factor XII</strong> (Hageman), que se activa al tocar superficies como el cristal. Curiosamente, quien no tiene XII <strong>no sangra más</strong>, y John Hageman, el paciente en el que se descubrió, murió de un trombo. Ironías de la medicina.",
-        "El XII activa al <strong>factor XI</strong>, cuyo déficit es la <strong>hemofilia C</strong>: leve, pero da sangrados tras operaciones o extracciones dentales.",
-
-        // C09 La pareja de las hemofilias
-        "El XI activa al <strong>factor IX</strong> o <strong>factor Christmas</strong> (por Stephen Christmas, el primer paciente, no por la Navidad, aunque nos venga perfecto para el jamón).",
-        "El IX se une al <strong>factor VIII</strong> y juntos forman la <strong>tenasa</strong>, una máquina que activa el factor X a toda velocidad. El VIII viaja escoltado por el <strong>von Willebrand</strong>.",
-        "Sin VIII tenemos la <strong>hemofilia A</strong> y sin IX la <strong>hemofilia B</strong>. Sus genes están en el <strong>cromosoma X</strong>, así que la sufren casi siempre <strong>hombres</strong> y las mujeres son <strong>portadoras</strong>.",
-        "La llamaron <strong>\"la enfermedad real\"</strong> porque la <strong>reina Victoria</strong> era portadora y la repartió por las casas reales de Europa, incluida la española. En 2009 el ADN de los <strong>Romanov</strong> confirmó que era hemofilia B.",
-
-        // C10 Vía común
-        "Las dos vías se juntan en el <strong>factor X</strong> (Stuart-Prower): el <strong>cruce de autopistas</strong>. El Xa se une al <strong>factor V</strong> (proacelerina) y forman la <strong>protrombinasa</strong>.",
-        "El factor V tiene su patología estrella: el <strong>factor V Leiden</strong>, una mutación que impide apagarlo. La persona coagula de más y tiene riesgo de <strong>trombosis</strong>. Es la trombofilia hereditaria más frecuente en Europa.",
-
-        // C11 La jefa de obra
-        "La protrombinasa convierte el <strong>factor II</strong> (protrombina) en <strong>trombina</strong>, la <strong>jefa de obra</strong>: fabrica fibrina, activa plaquetas y despierta a los factores V, VIII, XI y XIII. La compañera de grupo que hace su parte y además despierta a los demás.",
-        "Si hay demasiada protrombina, como en la mutación <strong>G20210A</strong>, aumenta el riesgo de <strong>trombosis</strong>.",
-
-        // C12 El cemento
-        "La trombina corta el <strong>factor I</strong> (fibrinógeno) y lo convierte en <strong>fibrina</strong>, que forma una <strong>red</strong> que atrapa plaquetas y glóbulos rojos: el <strong>coágulo</strong>. Su falta se llama <strong>afibrinogenemia</strong>.",
-        "Por último, el <strong>factor XIII</strong> <strong>suelda</strong> la red con enlaces fuertes: pasar de un andamio atado con celo a uno soldado.",
-        "Sin XIII el coágulo se deshace y aparecen <strong>sangrados tardíos</strong>, pero los análisis de rutina salen <strong>normales</strong>. El análisis dice \"todo bien\" mientras el paciente sigue sangrando.",
-
-        // C13 Giro de guion
-        "Las dos vías separadas explican lo que pasa <strong>en un tubo de ensayo</strong>, no tanto en el cuerpo. Hoy se usa el <strong>modelo celular</strong>: la coagulación ocurre sobre las células en tres fases, <strong>iniciación</strong>, <strong>amplificación</strong> y <strong>propagación</strong>.",
-        "El factor tisular enciende una <strong>chispa</strong> de trombina, esa trombina <strong>avisa a todos</strong>, y sobre las plaquetas se produce una <strong>explosión de trombina</strong>. Por eso la hemofilia sangra tanto: hay mechero, pero no hay gasolina.",
-
-        // C14 La vitamina K
-        "Los factores <strong>II, VII, IX y X</strong> necesitan <strong>vitamina K</strong> para funcionar. Truco: <strong>1972</strong> (diez, nueve, siete y dos).",
-        "Por eso a los <strong>recién nacidos</strong> se les pone vitamina K al nacer, y por eso el <strong>Sintrom</strong> anticoagula: la bloquea. Dato: la warfarina empezó siendo <strong>veneno para ratas</strong>.",
-
-        // C15 Frenos y desastres
-        "Una obra sin control acabaría asfaltando la ciudad entera. Por eso hay <strong>frenos</strong>: la <strong>antitrombina</strong> y las <strong>proteínas C y S</strong>. Si fallan, aparecen las <strong>trombosis</strong>.",
-        "Y si se rompen <strong>todas las alarmas a la vez</strong> (sepsis, grandes traumatismos), aparece la <strong>CID</strong>: se forman trombos por todo el cuerpo, se gastan los factores y el paciente acaba sangrando. Coagula y sangra a la vez.",
-
-        // C16 Desmontar la obra y final
-        "Cuando la herida cura, la <strong>plasmina</strong> corta la red de fibrina: es la <strong>fibrinólisis</strong>. Uno de los trocitos, el <strong>dímero D</strong>, se mide en sangre para buscar trombos.",
-        "Y así, de un corte de jamón, hemos pasado por el <strong>tapón</strong>, la <strong>cascada</strong>, los <strong>frenos</strong> y la <strong>fibrinólisis</strong>: un sistema que decide en segundos entre desangrarse o trombosarse, y acierta casi siempre.",
-        "Con esto acabamos el proceso de la coagulación. <strong>Muchas gracias.</strong>",
+        // S00
+        "¿Qué ocurre desde que nos hacemos una herida hasta que deja de sangrar?",
+        // S01
+        "Imaginemos que nos cortamos con un folio. Un corte pequeñito, pero ya hemos roto un vaso sanguíneo, y por ahí se nos escapa la sangre.",
+        "Para pararlo, el cuerpo pone en marcha la hemostasia: el conjunto de procesos que detienen una hemorragia. Tiene cuatro fases: la vasoconstricción, la hemostasia primaria, la hemostasia secundaria o coagulación y la fibrinólisis.",
+        "Primero, el vaso se estrecha para que salga menos sangre. Después llegan las plaquetas, se pegan a la herida y forman un tapón plaquetario. Pero ese tapón es frágil, como tapar una fuga con un chicle.",
+        // S02
+        "Y aquí entran los protagonistas de hoy: los factores de coagulación. Son proteínas del plasma (casi todas) que convierten ese chicle en hormigón armado: una red de fibrina que atrapa a las plaquetas y a los glóbulos rojos y forma el coágulo.",
+        "Hay 13 y se nombran con números romanos por orden de descubrimiento, no por orden de actuación. Casi todos se fabrican en el hígado y circulan dormidos, como zimógenos, para no coagular sin motivo. Cuando se activan se les añade una «a»: el X activado es el Xa.",
+        "Cuatro de ellos, el II, el VII, el IX y el X, necesitan la vitamina K para funcionar. Truco para recordarlos: 1972 (X, IX, VII y II).",
+        // S03
+        "Para saber dónde trabaja cada uno, nos basta un mapa con tres zonas: la vía extrínseca, que arranca con algo de fuera de la sangre; la vía intrínseca, que arranca con algo de dentro; y la vía común, donde las dos se juntan para fabricar la fibrina. Y todo ocurre sobre la superficie de las plaquetas activadas, en la herida.",
+        // S04
+        "Empezamos por el primero. El factor I o fibrinógeno es una glucoproteína soluble y muy grande que fabrica el hígado, y es el factor que más abunda en la sangre. Es decir, los ladrillos del coágulo.",
+        "Dónde interviene: al final de la vía común. La trombina lo corta y lo convierte en fibrina, unos hilos insolubles que forman la red del coágulo. Y antes ya ha trabajado en la hemostasia primaria, haciendo de puente entre plaqueta y plaqueta para formar el tapón.",
+        "Si falla: afibrinogenemia, disfibrinogenemia o CID.",
+        // S05
+        "El factor II o protrombina es una glucoproteína del hígado que depende de la vitamina K. Es la forma dormida de una enzima, la trombina: la jefa de toda la coagulación.",
+        "Dónde interviene: en la vía común. La protrombinasa (Xa + Va) la despierta sobre las plaquetas, y la trombina se pone a mandar: corta el fibrinógeno, activa a los factores V, VIII, XI y XIII y activa a más plaquetas.",
+        "Si falla: déficit de protrombina, mutación G20210A (trombosis) o falta de vitamina K en el recién nacido.",
+        // S06
+        "El factor III o factor tisular (tromboplastina tisular) es una glucoproteína de membrana: no flota en la sangre, está pegada a las células de fuera de los vasos, como los fibroblastos. Es decir, la alarma escondida detrás de la pared.",
+        "Dónde interviene: es el arranque de la vía extrínseca. Cuando el vaso se rompe, la sangre lo toca, se une al factor VII y juntos activan al X (y un poco al IX). Es la chispa de toda la coagulación dentro del cuerpo.",
+        "Si falla: no se conoce su déficit, pero en exceso da CID, trombosis por cáncer, infartos e ictus.",
+        // S07
+        "El factor IV es el calcio (Ca²⁺), el único factor que no es una proteína: es un ion. No se fabrica: viene de la dieta y se guarda en los huesos.",
+        "Dónde interviene: en casi todos los pasos de las tres vías. Hace de velcro: pega los factores de la vitamina K a la membrana de las plaquetas para que trabajen juntos. Por eso los tubos de coagulación llevan citrato, que lo secuestra.",
+        "Si falla: hipocalcemia por transfusión masiva o por hipoparatiroidismo.",
+        // S08
+        "El factor V o proacelerina (factor lábil) es una glucoproteína del hígado, y las plaquetas también guardan un poco. No es una enzima: es un cofactor, un ayudante que no corta nada pero hace que la enzima trabaje miles de veces más rápido.",
+        "Dónde interviene: en la vía común. Activado por la trombina, se junta con el Xa y forman la protrombinasa, la máquina que fabrica trombina.",
+        "Si falla: factor V Leiden (trombosis), parahemofilia o déficit combinado de V y VIII.",
+        // S09
+        "¿Y el factor VI? No existe. Se descubrió que era el factor V activado (Va) y se retiró de la lista. Un hueco vacío en la numeración.",
+        // S10
+        "El factor VII o proconvertina (factor estable) es una glucoproteína del hígado que depende de la vitamina K. Es una enzima, y la que menos dura en sangre: unas 4-6 horas.",
+        "Dónde interviene: en la vía extrínseca. Se une al factor tisular de la herida y juntos activan al X. Es decir, el compañero de la chispa.",
+        "Si falla: déficit congénito de VII, enfermedad del hígado o exceso de Sintrom.",
+        // S11
+        "El factor VIII o factor antihemofílico A es una glucoproteína grande que fabrican sobre todo las células de las paredes de los vasos (el endotelio), no los hepatocitos. Es un cofactor, y viaja protegido por el factor de von Willebrand, que lo lleva como un guardaespaldas.",
+        "Dónde interviene: en la vía intrínseca. Activado por la trombina, ayuda al IXa a activar al X sobre las plaquetas (la tenasa).",
+        "Si falla: hemofilia A, enfermedad de von Willebrand o hemofilia A adquirida.",
+        // S12
+        "El factor IX o factor Christmas es una glucoproteína del hígado que depende de la vitamina K. Es una enzima, y lleva el nombre de Stephen Christmas, el primer paciente al que le faltaba.",
+        "Dónde interviene: en la vía intrínseca. Lo activa el XIa (y también el factor tisular con el VII), y junto al VIII activa al X.",
+        "Si falla: hemofilia B, hemofilia B Leyden o portadoras con síntomas.",
+        // S13
+        "El factor X o factor Stuart-Prower es una glucoproteína del hígado que depende de la vitamina K. Es una enzima y se llama así por los dos primeros pacientes, Rufus Stuart y Audrey Prower.",
+        "Dónde interviene: al inicio de la vía común, justo donde se juntan las dos vías. El Xa, con el V, forma la protrombinasa. Por ser el cruce de caminos, fármacos como el rivaroxabán van a por él.",
+        "Si falla: déficit congénito de X, amiloidosis o exceso de anticoagulantes anti-Xa.",
+        // S14
+        "El factor XI o antecedente tromboplastínico del plasma es una glucoproteína del hígado. Es una enzima, pero no depende de la vitamina K.",
+        "Dónde interviene: en la vía intrínseca. Lo activan el XIIa y, sobre todo dentro del cuerpo, la trombina, y él activa al IX. Es decir, un amplificador: sube el volumen cuando la coagulación ya ha empezado.",
+        "Si falla: hemofilia C o, si hay de más, trombosis.",
+        // S15
+        "El factor XII o factor Hageman es una glucoproteína del hígado. Es una enzima, sin vitamina K, y se llama así por John Hageman, un paciente al que le faltaba y que no sangraba nada.",
+        "Dónde interviene: es el arranque de la vía intrínseca. Se activa solo al tocar superficies con carga negativa, como el cristal de un tubo (activación por contacto), y activa al XI. Por eso importa mucho en el laboratorio y casi nada para cerrar una herida.",
+        "Si falla: déficit de XII (sin sangrado) o angioedema hereditario.",
+        // S16
+        "Y el último, el factor XIII o factor estabilizador de la fibrina. Es una enzima distinta a las demás, una transglutaminasa: no corta, sino que grapa. Circula por el plasma y las plaquetas también lo llevan.",
+        "Dónde interviene: en el último paso. La trombina lo activa y él une los hilos de fibrina entre sí para que el coágulo sea firme y no se deshaga.",
+        "Si falla: déficit congénito o adquirido de XIII, con el TP y el TTPa normales.",
+        // S17
+        "Ahora te toca a ti. Arrastra cada factor a la zona del mapa donde trabaja.",
+        // S18
+        "Cuando el vaso ya se ha reparado, el coágulo sobra. Ahí empieza la fibrinólisis: la plasmina corta la fibrina y el coágulo se disuelve. Los restos se llaman productos de degradación de la fibrina, y el más famoso es el dímero D.",
+        "Porque la coagulación es un equilibrio: si falta algún factor, sangramos de más, como en las hemofilias; y si sobra o no se apaga, coagulamos de más y aparecen trombos, que pueden acabar en un infarto o un ictus.",
+        // S19
+        "Con todo esto acabamos el proceso de la coagulación. Muchas gracias.",
       ],
 
       pasos: [
         {
-                "fondo": "P48",
+                "fondo": "F01",
                 "overlay": null,
-                "fondoAnim": "slide-up",
-                "burst": {
-                        "x": 0.5,
-                        "y": 0.28,
-                        "tipo": "spark"
-                },
-                "personajes": [
-                        {
-                                "id": "rojo",
-                                "img": "P16",
-                                "nombre": "Glóbulo rojo",
-                                "desc": "Transporta oxígeno",
-                                "x": 0.5,
-                                "y": 0.28,
-                                "scale": 1.45,
-                                "entra": "slideRight",
-                                "anim": "float",
-                                "sinBadge": true
-                        }
-                ],
-                "callout": {
-                        "texto": "GLÓBULO ROJO",
-                        "x": 0.5,
-                        "y": 0.49,
-                        "flechaDir": "up",
-                        "delay": 550
-                }
-        },
-        {
-                "fondo": "P48",
-                "overlay": null,
-                "decorado": "equilibrio",
-                "personajes": [
-                        {
-                                "id": "rojo",
-                                "img": "P16",
-                                "nombre": "Glóbulo rojo",
-                                "desc": "Transporta oxígeno",
-                                "x": 0.5,
-                                "y": 0.2,
-                                "scale": 1.0,
-                                "entra": null,
-                                "anim": "float",
-                                "sinBadge": true
-                        }
-                ]
-        },
-        {
-                "fondo": "F02",
-                "overlay": null,
-                "fondoAnim": "slide-up",
+                "decorado": "portada",
                 "burst": {
                         "x": 0.5,
                         "y": 0.4,
@@ -179,18 +373,27 @@ window.PIZARRA_DATA = {
         {
                 "fondo": "F03",
                 "overlay": null,
+                "fondoAnim": "slide-up",
                 "shakeStage": true,
                 "burst": {
                         "x": 0.7,
                         "y": 0.4,
                         "tipo": "spark"
                 },
-                "personajes": []
-        },
-        {
-                "fondo": "F03",
-                "overlay": null,
-                "personajes": []
+                "personajes": [
+                        {
+                                "id": "rojo",
+                                "img": "P16",
+                                "nombre": "Glóbulo rojo",
+                                "desc": "Transporta oxígeno",
+                                "x": 0.3,
+                                "y": 0.3,
+                                "scale": 1.2,
+                                "entra": "slideRight",
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ]
         },
         {
                 "fondo": "F03",
@@ -202,32 +405,41 @@ window.PIZARRA_DATA = {
                 },
                 "personajes": [
                         {
-                                "id": "plaq",
+                                "id": "plaqueta",
                                 "img": "P17",
-                                "nombre": "Plaquetas",
-                                "desc": "Forman el primer tapón",
-                                "x": 0.32,
-                                "y": 0.3,
-                                "scale": 1.3,
+                                "nombre": "Plaqueta · HEMOSTASIA",
+                                "desc": "Toca para ver las 4 fases de la hemostasia",
+                                "ficha": {
+                                        "titulo": "HEMOSTASIA",
+                                        "items": [
+                                                {
+                                                        "k": "1 · Vasoconstricción",
+                                                        "v": "El vaso se estrecha para que salga menos sangre."
+                                                },
+                                                {
+                                                        "k": "2 · Hemostasia primaria",
+                                                        "v": "Las plaquetas se pegan a la herida y forman el tapón plaquetario."
+                                                },
+                                                {
+                                                        "k": "3 · Hemostasia secundaria (coagulación)",
+                                                        "v": "Los factores de coagulación fabrican la red de fibrina."
+                                                },
+                                                {
+                                                        "k": "4 · Fibrinólisis",
+                                                        "v": "La plasmina disuelve el coágulo cuando el vaso ya está reparado."
+                                                }
+                                        ]
+                                },
+                                "x": 0.5,
+                                "y": 0.28,
+                                "scale": 1.45,
                                 "entra": "slideRight",
-                                "anim": "float",
-                                "sinBadge": true
-                        },
-                        {
-                                "id": "vw",
-                                "img": "A16",
-                                "nombre": "Factor de von Willebrand",
-                                "desc": "El velcro entre plaqueta y pared",
-                                "x": 0.68,
-                                "y": 0.3,
-                                "scale": 1.3,
-                                "entra": "slideRight",
-                                "anim": "float",
+                                "anim": "pulse",
                                 "sinBadge": true
                         }
                 ],
                 "callout": {
-                        "texto": "PLAQUETAS Y VON WILLEBRAND",
+                        "texto": "HEMOSTASIA · TOCA LA PLAQUETA",
                         "x": 0.5,
                         "y": 0.49,
                         "flechaDir": "up",
@@ -239,40 +451,49 @@ window.PIZARRA_DATA = {
                 "overlay": null,
                 "burst": {
                         "x": 0.5,
-                        "y": 0.28,
-                        "tipo": "spark"
+                        "y": 0.3,
+                        "tipo": "gold"
                 },
                 "personajes": [
                         {
-                                "id": "plaq",
+                                "id": "plaqueta",
                                 "img": "P17",
-                                "nombre": "Plaquetas",
-                                "desc": "Forman el primer tapón",
+                                "nombre": "Plaqueta · HEMOSTASIA",
+                                "desc": "Toca para ver las 4 fases de la hemostasia",
+                                "ficha": {
+                                        "titulo": "HEMOSTASIA",
+                                        "items": [
+                                                {
+                                                        "k": "1 · Vasoconstricción",
+                                                        "v": "El vaso se estrecha para que salga menos sangre."
+                                                },
+                                                {
+                                                        "k": "2 · Hemostasia primaria",
+                                                        "v": "Las plaquetas se pegan a la herida y forman el tapón plaquetario."
+                                                },
+                                                {
+                                                        "k": "3 · Hemostasia secundaria (coagulación)",
+                                                        "v": "Los factores de coagulación fabrican la red de fibrina."
+                                                },
+                                                {
+                                                        "k": "4 · Fibrinólisis",
+                                                        "v": "La plasmina disuelve el coágulo cuando el vaso ya está reparado."
+                                                }
+                                        ]
+                                },
                                 "x": 0.5,
                                 "y": 0.28,
                                 "scale": 1.45,
                                 "entra": null,
-                                "anim": "float",
+                                "anim": "pulse",
                                 "sinBadge": true
                         }
-                ],
-                "callout": {
-                        "texto": "TAPÓN PLAQUETARIO",
-                        "x": 0.5,
-                        "y": 0.49,
-                        "flechaDir": "up",
-                        "delay": 550
-                }
+                ]
         },
         {
                 "fondo": "F04",
                 "overlay": null,
                 "fondoAnim": "slide-up",
-                "personajes": []
-        },
-        {
-                "fondo": "F04",
-                "overlay": null,
                 "burst": {
                         "x": 0.5,
                         "y": 0.28,
@@ -280,15 +501,10 @@ window.PIZARRA_DATA = {
                 },
                 "personajes": [
                         {
-                                "id": "f6",
-                                "img": "A08",
-                                "nombre": "Factor VI",
-                                "desc": "No existe: era el V activado",
-                                "ficha": {
-                                        "que": "No existe: era el V activado",
-                                        "donde": "—",
-                                        "patologia": "—"
-                                },
+                                "id": "red",
+                                "img": "A02",
+                                "nombre": "Red de fibrina",
+                                "desc": "La red que atrapa plaquetas y glóbulos rojos",
                                 "x": 0.5,
                                 "y": 0.28,
                                 "scale": 1.45,
@@ -298,7 +514,7 @@ window.PIZARRA_DATA = {
                         }
                 ],
                 "callout": {
-                        "texto": "FACTOR VI (NO EXISTE)",
+                        "texto": "RED DE FIBRINA",
                         "x": 0.5,
                         "y": 0.49,
                         "flechaDir": "up",
@@ -306,9 +522,8 @@ window.PIZARRA_DATA = {
                 }
         },
         {
-                "fondo": "F05",
+                "fondo": "F04",
                 "overlay": null,
-                "fondoAnim": "slide-up",
                 "burst": {
                         "x": 0.5,
                         "y": 0.4,
@@ -317,386 +532,6 @@ window.PIZARRA_DATA = {
                 "personajes": []
         },
         {
-                "fondo": "F05",
-                "overlay": null,
-                "decorado": "vias_coagulacion",
-                "personajes": []
-        },
-        {
-                "fondo": "F03",
-                "overlay": null,
-                "fondoAnim": "slide-up",
-                "burst": {
-                        "x": 0.5,
-                        "y": 0.28,
-                        "tipo": "spark"
-                },
-                "personajes": [
-                        {
-                                "id": "f3",
-                                "img": "A05",
-                                "nombre": "Factor III · Factor tisular",
-                                "desc": "La alarma escondida fuera del vaso",
-                                "ficha": {
-                                        "que": "Se une al VII y arranca la coagulación",
-                                        "donde": "Vía extrínseca (inicio)",
-                                        "patologia": "Sin déficit conocido; su exceso en sangre provoca la CID"
-                                },
-                                "x": 0.5,
-                                "y": 0.28,
-                                "scale": 1.45,
-                                "entra": "slideRight",
-                                "anim": "float",
-                                "sinBadge": true
-                        }
-                ],
-                "callout": {
-                        "texto": "FACTOR III · FACTOR TISULAR",
-                        "x": 0.5,
-                        "y": 0.49,
-                        "flechaDir": "up",
-                        "delay": 550
-                }
-        },
-        {
-                "fondo": "F03",
-                "overlay": null,
-                "burst": {
-                        "x": 0.5,
-                        "y": 0.3,
-                        "tipo": "spark"
-                },
-                "personajes": [
-                        {
-                                "id": "f3",
-                                "img": "A05",
-                                "nombre": "Factor III · Factor tisular",
-                                "desc": "La alarma escondida fuera del vaso",
-                                "ficha": {
-                                        "que": "Se une al VII y arranca la coagulación",
-                                        "donde": "Vía extrínseca (inicio)",
-                                        "patologia": "Sin déficit conocido; su exceso en sangre provoca la CID"
-                                },
-                                "x": 0.3,
-                                "y": 0.3,
-                                "scale": 1.3,
-                                "entra": "slideRight",
-                                "anim": "float",
-                                "sinBadge": true
-                        },
-                        {
-                                "id": "f7",
-                                "img": "A09",
-                                "nombre": "Factor VII · Proconvertina",
-                                "desc": "Enciende la vía extrínseca",
-                                "ficha": {
-                                        "que": "Con el factor tisular, activa el X y el IX",
-                                        "donde": "Vía extrínseca",
-                                        "patologia": "Déficit de factor VII; es el primero en bajar con Sintrom"
-                                },
-                                "x": 0.68,
-                                "y": 0.3,
-                                "scale": 1.3,
-                                "entra": "slideRight",
-                                "anim": "float",
-                                "sinBadge": true
-                        }
-                ],
-                "callout": {
-                        "texto": "FACTOR VII",
-                        "x": 0.68,
-                        "y": 0.49,
-                        "flechaDir": "up",
-                        "delay": 550
-                }
-        },
-        {
-                "fondo": "F06",
-                "overlay": null,
-                "fondoAnim": "slide-up",
-                "burst": {
-                        "x": 0.5,
-                        "y": 0.28,
-                        "tipo": "spark"
-                },
-                "personajes": [
-                        {
-                                "id": "f4",
-                                "img": "A06",
-                                "nombre": "Factor IV · Calcio",
-                                "desc": "El pegamento de todas las escenas",
-                                "ficha": {
-                                        "que": "Pega los factores a la membrana de las plaquetas",
-                                        "donde": "Todas las vías",
-                                        "patologia": "Su falta (p. ej. transfusiones masivas) empeora la coagulación"
-                                },
-                                "x": 0.5,
-                                "y": 0.28,
-                                "scale": 1.45,
-                                "entra": "pop",
-                                "anim": "float",
-                                "sinBadge": true
-                        }
-                ],
-                "callout": {
-                        "texto": "FACTOR IV · CALCIO",
-                        "x": 0.5,
-                        "y": 0.49,
-                        "flechaDir": "up",
-                        "delay": 550
-                }
-        },
-        {
-                "fondo": "F06",
-                "overlay": null,
-                "burst": {
-                        "x": 0.5,
-                        "y": 0.3,
-                        "tipo": "spark"
-                },
-                "personajes": [
-                        {
-                                "id": "f4",
-                                "img": "A06",
-                                "nombre": "Factor IV · Calcio",
-                                "desc": "El pegamento de todas las escenas",
-                                "ficha": {
-                                        "que": "Pega los factores a la membrana de las plaquetas",
-                                        "donde": "Todas las vías",
-                                        "patologia": "Su falta (p. ej. transfusiones masivas) empeora la coagulación"
-                                },
-                                "x": 0.5,
-                                "y": 0.3,
-                                "scale": 1.35,
-                                "entra": null,
-                                "anim": "float",
-                                "sinBadge": true
-                        }
-                ]
-        },
-        {
-                "fondo": "F06",
-                "overlay": null,
-                "burst": {
-                        "x": 0.5,
-                        "y": 0.28,
-                        "tipo": "spark"
-                },
-                "personajes": [
-                        {
-                                "id": "f12",
-                                "img": "A14",
-                                "nombre": "Factor XII · Hageman",
-                                "desc": "Se activa por contacto; su falta no hace sangrar",
-                                "ficha": {
-                                        "que": "Se activa por contacto y activa el XI",
-                                        "donde": "Vía intrínseca (inicio)",
-                                        "patologia": "Su déficit no produce sangrado"
-                                },
-                                "x": 0.5,
-                                "y": 0.28,
-                                "scale": 1.45,
-                                "entra": "slideRight",
-                                "anim": "float",
-                                "sinBadge": true
-                        }
-                ],
-                "callout": {
-                        "texto": "FACTOR XII · HAGEMAN",
-                        "x": 0.5,
-                        "y": 0.49,
-                        "flechaDir": "up",
-                        "delay": 550
-                }
-        },
-        {
-                "fondo": "F06",
-                "overlay": null,
-                "burst": {
-                        "x": 0.5,
-                        "y": 0.3,
-                        "tipo": "spark"
-                },
-                "personajes": [
-                        {
-                                "id": "f12",
-                                "img": "A14",
-                                "nombre": "Factor XII · Hageman",
-                                "desc": "Se activa por contacto; su falta no hace sangrar",
-                                "ficha": {
-                                        "que": "Se activa por contacto y activa el XI",
-                                        "donde": "Vía intrínseca (inicio)",
-                                        "patologia": "Su déficit no produce sangrado"
-                                },
-                                "x": 0.3,
-                                "y": 0.3,
-                                "scale": 1.3,
-                                "entra": "slideRight",
-                                "anim": "float",
-                                "sinBadge": true
-                        },
-                        {
-                                "id": "f11",
-                                "img": "A13",
-                                "nombre": "Factor XI",
-                                "desc": "Su déficit es la hemofilia C",
-                                "ficha": {
-                                        "que": "Activa el IX",
-                                        "donde": "Vía intrínseca",
-                                        "patologia": "Hemofilia C (síndrome de Rosenthal)"
-                                },
-                                "x": 0.68,
-                                "y": 0.3,
-                                "scale": 1.3,
-                                "entra": "slideRight",
-                                "anim": "float",
-                                "sinBadge": true
-                        }
-                ],
-                "callout": {
-                        "texto": "FACTOR XI · HEMOFILIA C",
-                        "x": 0.68,
-                        "y": 0.49,
-                        "flechaDir": "up",
-                        "delay": 550
-                }
-        },
-        {
-                "fondo": "F04",
-                "overlay": null,
-                "fondoAnim": "slide-up",
-                "burst": {
-                        "x": 0.5,
-                        "y": 0.28,
-                        "tipo": "spark"
-                },
-                "personajes": [
-                        {
-                                "id": "f9",
-                                "img": "A11",
-                                "nombre": "Factor IX · Christmas",
-                                "desc": "Su déficit es la hemofilia B",
-                                "ficha": {
-                                        "que": "Con el VIII, activa el X",
-                                        "donde": "Vía intrínseca",
-                                        "patologia": "Hemofilia B"
-                                },
-                                "x": 0.5,
-                                "y": 0.28,
-                                "scale": 1.45,
-                                "entra": "slideRight",
-                                "anim": "float",
-                                "sinBadge": true
-                        }
-                ],
-                "callout": {
-                        "texto": "FACTOR IX · CHRISTMAS",
-                        "x": 0.5,
-                        "y": 0.49,
-                        "flechaDir": "up",
-                        "delay": 550
-                }
-        },
-        {
-                "fondo": "F04",
-                "overlay": null,
-                "burst": {
-                        "x": 0.5,
-                        "y": 0.3,
-                        "tipo": "spark"
-                },
-                "personajes": [
-                        {
-                                "id": "f9",
-                                "img": "A11",
-                                "nombre": "Factor IX · Christmas",
-                                "desc": "Su déficit es la hemofilia B",
-                                "ficha": {
-                                        "que": "Con el VIII, activa el X",
-                                        "donde": "Vía intrínseca",
-                                        "patologia": "Hemofilia B"
-                                },
-                                "x": 0.32,
-                                "y": 0.3,
-                                "scale": 1.3,
-                                "entra": "slideRight",
-                                "anim": "float",
-                                "sinBadge": true
-                        },
-                        {
-                                "id": "f8",
-                                "img": "A10",
-                                "nombre": "Factor VIII · Antihemofílico A",
-                                "desc": "Su déficit es la hemofilia A",
-                                "ficha": {
-                                        "que": "Ayuda al IXa a activar el X (tenasa)",
-                                        "donde": "Vía intrínseca",
-                                        "patologia": "Hemofilia A; baja en la enfermedad de von Willebrand"
-                                },
-                                "x": 0.68,
-                                "y": 0.3,
-                                "scale": 1.3,
-                                "entra": "slideRight",
-                                "anim": "float",
-                                "sinBadge": true
-                        }
-                ],
-                "callout": {
-                        "texto": "TENASA: IX + VIII",
-                        "x": 0.5,
-                        "y": 0.49,
-                        "flechaDir": "up",
-                        "delay": 550
-                }
-        },
-        {
-                "fondo": "F04",
-                "overlay": null,
-                "personajes": [
-                        {
-                                "id": "f8",
-                                "img": "A10",
-                                "nombre": "Factor VIII · Antihemofílico A",
-                                "desc": "Su déficit es la hemofilia A",
-                                "ficha": {
-                                        "que": "Ayuda al IXa a activar el X (tenasa)",
-                                        "donde": "Vía intrínseca",
-                                        "patologia": "Hemofilia A; baja en la enfermedad de von Willebrand"
-                                },
-                                "x": 0.32,
-                                "y": 0.3,
-                                "scale": 1.3,
-                                "entra": null,
-                                "anim": "float",
-                                "sinBadge": true
-                        },
-                        {
-                                "id": "f9",
-                                "img": "A11",
-                                "nombre": "Factor IX · Christmas",
-                                "desc": "Su déficit es la hemofilia B",
-                                "ficha": {
-                                        "que": "Con el VIII, activa el X",
-                                        "donde": "Vía intrínseca",
-                                        "patologia": "Hemofilia B"
-                                },
-                                "x": 0.68,
-                                "y": 0.3,
-                                "scale": 1.3,
-                                "entra": null,
-                                "anim": "float",
-                                "sinBadge": true
-                        }
-                ],
-                "callout": {
-                        "texto": "HEMOFILIA A (VIII) · HEMOFILIA B (IX)",
-                        "x": 0.5,
-                        "y": 0.49,
-                        "flechaDir": "up",
-                        "delay": 550
-                }
-        },
-        {
                 "fondo": "F04",
                 "overlay": null,
                 "burst": {
@@ -706,392 +541,29 @@ window.PIZARRA_DATA = {
                 },
                 "personajes": [
                         {
-                                "id": "f9",
-                                "img": "A11",
-                                "nombre": "Factor IX · Christmas",
-                                "desc": "Su déficit es la hemofilia B",
-                                "ficha": {
-                                        "que": "Con el VIII, activa el X",
-                                        "donde": "Vía intrínseca",
-                                        "patologia": "Hemofilia B"
-                                },
-                                "x": 0.32,
-                                "y": 0.3,
-                                "scale": 1.3,
-                                "entra": null,
-                                "anim": "float",
-                                "sinBadge": true
-                        },
-                        {
-                                "id": "f8",
-                                "img": "A10",
-                                "nombre": "Factor VIII · Antihemofílico A",
-                                "desc": "Su déficit es la hemofilia A",
-                                "ficha": {
-                                        "que": "Ayuda al IXa a activar el X (tenasa)",
-                                        "donde": "Vía intrínseca",
-                                        "patologia": "Hemofilia A; baja en la enfermedad de von Willebrand"
-                                },
-                                "x": 0.68,
-                                "y": 0.3,
-                                "scale": 1.3,
-                                "entra": null,
-                                "anim": "float",
-                                "sinBadge": true
-                        }
-                ]
-        },
-        {
-                "fondo": "F05",
-                "overlay": null,
-                "fondoAnim": "slide-up",
-                "burst": {
-                        "x": 0.5,
-                        "y": 0.3,
-                        "tipo": "spark"
-                },
-                "personajes": [
-                        {
-                                "id": "f10",
-                                "img": "A12",
-                                "nombre": "Factor X · Stuart-Prower",
-                                "desc": "Punto de encuentro de las dos vías",
-                                "ficha": {
-                                        "que": "Con el V, convierte la protrombina en trombina",
-                                        "donde": "Vía común (unión de vías)",
-                                        "patologia": "Déficit de factor X; diana del apixabán y rivaroxabán"
-                                },
-                                "x": 0.32,
-                                "y": 0.3,
-                                "scale": 1.3,
-                                "entra": "slideRight",
-                                "anim": "float",
-                                "sinBadge": true
-                        },
-                        {
-                                "id": "f5",
-                                "img": "A07",
-                                "nombre": "Factor V · Proacelerina",
-                                "desc": "Acelera la protrombinasa",
-                                "ficha": {
-                                        "que": "Ayuda al Xa a fabricar trombina (protrombinasa)",
-                                        "donde": "Vía común",
-                                        "patologia": "Factor V Leiden (trombosis); déficit de V o parahemofilia"
-                                },
-                                "x": 0.68,
-                                "y": 0.3,
-                                "scale": 1.3,
-                                "entra": "slideRight",
-                                "anim": "float",
-                                "sinBadge": true
-                        }
-                ],
-                "callout": {
-                        "texto": "FACTOR X + FACTOR V",
-                        "x": 0.5,
-                        "y": 0.49,
-                        "flechaDir": "up",
-                        "delay": 550
-                }
-        },
-        {
-                "fondo": "F05",
-                "overlay": null,
-                "burst": {
-                        "x": 0.5,
-                        "y": 0.28,
-                        "tipo": "spark"
-                },
-                "personajes": [
-                        {
-                                "id": "f5",
-                                "img": "A07",
-                                "nombre": "Factor V · Proacelerina",
-                                "desc": "Acelera la protrombinasa",
-                                "ficha": {
-                                        "que": "Ayuda al Xa a fabricar trombina (protrombinasa)",
-                                        "donde": "Vía común",
-                                        "patologia": "Factor V Leiden (trombosis); déficit de V o parahemofilia"
-                                },
-                                "x": 0.5,
-                                "y": 0.28,
-                                "scale": 1.45,
-                                "entra": null,
-                                "anim": "float",
-                                "sinBadge": true
-                        }
-                ],
-                "callout": {
-                        "texto": "FACTOR V LEIDEN: TROMBOSIS",
-                        "x": 0.5,
-                        "y": 0.49,
-                        "flechaDir": "up",
-                        "delay": 550
-                }
-        },
-        {
-                "fondo": "F07",
-                "overlay": null,
-                "fondoAnim": "slide-up",
-                "burst": {
-                        "x": 0.68,
-                        "y": 0.28,
-                        "tipo": "gold"
-                },
-                "personajes": [
-                        {
-                                "id": "f2",
+                                "id": "fII",
                                 "img": "A03",
                                 "nombre": "Factor II · Protrombina",
-                                "desc": "Precursor de la trombina",
+                                "desc": "Forma dormida de la trombina",
                                 "ficha": {
-                                        "que": "Se convierte en trombina, la \"jefa de obra\"",
-                                        "donde": "Vía común",
-                                        "patologia": "Déficit congénito (muy raro); mutación G20210A (trombosis); baja sin vitamina K"
-                                },
-                                "x": 0.32,
-                                "y": 0.3,
-                                "scale": 1.3,
-                                "entra": "slideRight",
-                                "anim": "float",
-                                "sinBadge": true
-                        },
-                        {
-                                "id": "trom",
-                                "img": "A04",
-                                "nombre": "Trombina (factor IIa)",
-                                "desc": "La jefa de obra",
-                                "x": 0.68,
-                                "y": 0.28,
-                                "scale": 1.4,
-                                "entra": "pop",
-                                "anim": "float",
-                                "sinBadge": true
-                        }
-                ],
-                "callout": {
-                        "texto": "TROMBINA: LA JEFA DE OBRA",
-                        "x": 0.68,
-                        "y": 0.49,
-                        "flechaDir": "up",
-                        "delay": 550
-                }
-        },
-        {
-                "fondo": "F07",
-                "overlay": null,
-                "personajes": [
-                        {
-                                "id": "f2",
-                                "img": "A03",
-                                "nombre": "Factor II · Protrombina",
-                                "desc": "Precursor de la trombina",
-                                "ficha": {
-                                        "que": "Se convierte en trombina, la \"jefa de obra\"",
-                                        "donde": "Vía común",
-                                        "patologia": "Déficit congénito (muy raro); mutación G20210A (trombosis); baja sin vitamina K"
-                                },
-                                "x": 0.5,
-                                "y": 0.3,
-                                "scale": 1.4,
-                                "entra": null,
-                                "anim": "float",
-                                "sinBadge": true
-                        }
-                ],
-                "callout": {
-                        "texto": "MUTACIÓN G20210A",
-                        "x": 0.5,
-                        "y": 0.49,
-                        "flechaDir": "up",
-                        "delay": 550
-                }
-        },
-        {
-                "fondo": "F07",
-                "overlay": null,
-                "burst": {
-                        "x": 0.5,
-                        "y": 0.3,
-                        "tipo": "spark"
-                },
-                "personajes": [
-                        {
-                                "id": "f1",
-                                "img": "A01",
-                                "nombre": "Factor I · Fibrinógeno",
-                                "desc": "Se convierte en fibrina",
-                                "ficha": {
-                                        "que": "La trombina lo convierte en fibrina, la red del coágulo",
-                                        "donde": "Vía común (final)",
-                                        "patologia": "Afibrinogenemia, hipo- y disfibrinogenemia; se gasta en la CID"
-                                },
-                                "x": 0.32,
-                                "y": 0.3,
-                                "scale": 1.3,
-                                "entra": "slideRight",
-                                "anim": "float",
-                                "sinBadge": true
-                        },
-                        {
-                                "id": "red",
-                                "img": "A02",
-                                "nombre": "Red de fibrina",
-                                "desc": "La red que forma el coágulo",
-                                "x": 0.68,
-                                "y": 0.3,
-                                "scale": 1.3,
-                                "entra": "slideRight",
-                                "anim": "float",
-                                "sinBadge": true
-                        }
-                ],
-                "callout": {
-                        "texto": "FIBRINÓGENO → FIBRINA",
-                        "x": 0.5,
-                        "y": 0.49,
-                        "flechaDir": "up",
-                        "delay": 550
-                }
-        },
-        {
-                "fondo": "F07",
-                "overlay": null,
-                "burst": {
-                        "x": 0.7,
-                        "y": 0.28,
-                        "tipo": "spark"
-                },
-                "personajes": [
-                        {
-                                "id": "red",
-                                "img": "A02",
-                                "nombre": "Red de fibrina",
-                                "desc": "La red que forma el coágulo",
-                                "x": 0.3,
-                                "y": 0.3,
-                                "scale": 1.3,
-                                "entra": null,
-                                "anim": "float",
-                                "sinBadge": true
-                        },
-                        {
-                                "id": "f13",
-                                "img": "A15",
-                                "nombre": "Factor XIII · Estabilizador",
-                                "desc": "Suelda la red de fibrina",
-                                "ficha": {
-                                        "que": "Suelda la red de fibrina",
-                                        "donde": "Vía común (final)",
-                                        "patologia": "Déficit de XIII: sangrado tardío con análisis normales"
-                                },
-                                "x": 0.7,
-                                "y": 0.28,
-                                "scale": 1.4,
-                                "entra": "pop",
-                                "anim": "float",
-                                "sinBadge": true
-                        }
-                ],
-                "callout": {
-                        "texto": "FACTOR XIII · EL SOLDADOR",
-                        "x": 0.7,
-                        "y": 0.49,
-                        "flechaDir": "up",
-                        "delay": 550
-                }
-        },
-        {
-                "fondo": "F07",
-                "overlay": null,
-                "burst": {
-                        "x": 0.5,
-                        "y": 0.28,
-                        "tipo": "spark"
-                },
-                "personajes": [
-                        {
-                                "id": "f13",
-                                "img": "A15",
-                                "nombre": "Factor XIII · Estabilizador",
-                                "desc": "Suelda la red de fibrina",
-                                "ficha": {
-                                        "que": "Suelda la red de fibrina",
-                                        "donde": "Vía común (final)",
-                                        "patologia": "Déficit de XIII: sangrado tardío con análisis normales"
-                                },
-                                "x": 0.5,
-                                "y": 0.28,
-                                "scale": 1.45,
-                                "entra": null,
-                                "anim": "float",
-                                "sinBadge": true
-                        }
-                ],
-                "callout": {
-                        "texto": "SANGRADOS TARDÍOS, ANÁLISIS NORMALES",
-                        "x": 0.5,
-                        "y": 0.49,
-                        "flechaDir": "up",
-                        "delay": 550
-                }
-        },
-        {
-                "fondo": "F05",
-                "overlay": null,
-                "fondoAnim": "slide-up",
-                "decorado": "fases_celular",
-                "personajes": []
-        },
-        {
-                "fondo": "F05",
-                "overlay": null,
-                "burst": {
-                        "x": 0.5,
-                        "y": 0.28,
-                        "tipo": "gold"
-                },
-                "personajes": [
-                        {
-                                "id": "trom",
-                                "img": "A04",
-                                "nombre": "Trombina (factor IIa)",
-                                "desc": "La jefa de obra",
-                                "x": 0.5,
-                                "y": 0.28,
-                                "scale": 1.45,
-                                "entra": "pop",
-                                "anim": "float",
-                                "sinBadge": true
-                        }
-                ],
-                "callout": {
-                        "texto": "EXPLOSIÓN DE TROMBINA",
-                        "x": 0.5,
-                        "y": 0.49,
-                        "flechaDir": "up",
-                        "delay": 550
-                }
-        },
-        {
-                "fondo": "F04",
-                "overlay": null,
-                "fondoAnim": "slide-up",
-                "burst": {
-                        "x": 0.5,
-                        "y": 0.3,
-                        "tipo": "spark"
-                },
-                "personajes": [
-                        {
-                                "id": "f2",
-                                "img": "A03",
-                                "nombre": "Factor II · Protrombina",
-                                "desc": "Precursor de la trombina",
-                                "ficha": {
-                                        "que": "Se convierte en trombina, la \"jefa de obra\"",
-                                        "donde": "Vía común",
-                                        "patologia": "Déficit congénito (muy raro); mutación G20210A (trombosis); baja sin vitamina K"
+                                        "items": [
+                                                {
+                                                        "k": "Déficit de protrombina",
+                                                        "v": "rarísimo. Hematomas y sangrados de nariz, encías y tras cirugías.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Mutación G20210A",
+                                                        "v": "hay protrombina de más. Trombosis venosa y embolia pulmonar.",
+                                                        "ic": "🧱"
+                                                },
+                                                {
+                                                        "k": "Enfermedad hemorrágica del recién nacido",
+                                                        "v": "falta vitamina K. Por eso se les pone al nacer.",
+                                                        "ic": "🩸"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
                                 },
                                 "x": 0.14,
                                 "y": 0.32,
@@ -1101,14 +573,29 @@ window.PIZARRA_DATA = {
                                 "sinBadge": true
                         },
                         {
-                                "id": "f7",
+                                "id": "fVII",
                                 "img": "A09",
                                 "nombre": "Factor VII · Proconvertina",
-                                "desc": "Enciende la vía extrínseca",
+                                "desc": "Compañero de la chispa",
                                 "ficha": {
-                                        "que": "Con el factor tisular, activa el X y el IX",
-                                        "donde": "Vía extrínseca",
-                                        "patologia": "Déficit de factor VII; es el primero en bajar con Sintrom"
+                                        "items": [
+                                                {
+                                                        "k": "Déficit congénito",
+                                                        "v": "el más frecuente de los raros. De sangrados leves a cerebrales; solo se alarga el TP.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Cirrosis",
+                                                        "v": "el hígado fabrica menos y el VII es el primero que baja.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Exceso de Sintrom",
+                                                        "v": "hemorragias. Por eso se controla con el INR.",
+                                                        "ic": "🩸"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
                                 },
                                 "x": 0.38,
                                 "y": 0.32,
@@ -1118,14 +605,29 @@ window.PIZARRA_DATA = {
                                 "sinBadge": true
                         },
                         {
-                                "id": "f9",
+                                "id": "fIX",
                                 "img": "A11",
                                 "nombre": "Factor IX · Christmas",
-                                "desc": "Su déficit es la hemofilia B",
+                                "desc": "Factor Christmas",
                                 "ficha": {
-                                        "que": "Con el VIII, activa el X",
-                                        "donde": "Vía intrínseca",
-                                        "patologia": "Hemofilia B"
+                                        "items": [
+                                                {
+                                                        "k": "Hemofilia B",
+                                                        "v": "ligada al cromosoma X, menos frecuente que la A, mismos síntomas.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Hemofilia B Leyden",
+                                                        "v": "mejora sola tras la pubertad gracias a la testosterona.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Portadoras sintomáticas",
+                                                        "v": "mujeres con el IX bajo que también sangran.",
+                                                        "ic": "🩸"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
                                 },
                                 "x": 0.62,
                                 "y": 0.32,
@@ -1135,14 +637,29 @@ window.PIZARRA_DATA = {
                                 "sinBadge": true
                         },
                         {
-                                "id": "f10",
+                                "id": "fX",
                                 "img": "A12",
                                 "nombre": "Factor X · Stuart-Prower",
-                                "desc": "Punto de encuentro de las dos vías",
+                                "desc": "El cruce de caminos",
                                 "ficha": {
-                                        "que": "Con el V, convierte la protrombina en trombina",
-                                        "donde": "Vía común (unión de vías)",
-                                        "patologia": "Déficit de factor X; diana del apixabán y rivaroxabán"
+                                        "items": [
+                                                {
+                                                        "k": "Déficit congénito",
+                                                        "v": "muy raro y grave. Se alargan el TP y el TTPa.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Amiloidosis",
+                                                        "v": "el amiloide atrapa al factor X.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Exceso de anti-Xa (rivaroxabán, apixabán)",
+                                                        "v": "hemorragias. Antídoto: andexanet alfa.",
+                                                        "ic": "🩸"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
                                 },
                                 "x": 0.86,
                                 "y": 0.32,
@@ -1161,73 +678,163 @@ window.PIZARRA_DATA = {
                 }
         },
         {
-                "fondo": "F04",
+                "fondo": "F05",
                 "overlay": null,
+                "fondoAnim": "slide-up",
+                "mapa": {
+                        "factores": [],
+                        "grande": true
+                },
+                "personajes": []
+        },
+        {
+                "fondo": "F07",
+                "overlay": null,
+                "fondoAnim": "slide-up",
+                "burst": {
+                        "x": 0.4,
+                        "y": 0.3,
+                        "tipo": "spark"
+                },
+                "mapa": {
+                        "factores": [
+                                "I"
+                        ]
+                },
                 "personajes": [
                         {
-                                "id": "f2",
-                                "img": "A03",
-                                "nombre": "Factor II · Protrombina",
-                                "desc": "Precursor de la trombina",
+                                "id": "fI",
+                                "img": "A01",
+                                "nombre": "Factor I · Fibrinógeno",
+                                "desc": "Los ladrillos del coágulo",
                                 "ficha": {
-                                        "que": "Se convierte en trombina, la \"jefa de obra\"",
-                                        "donde": "Vía común",
-                                        "patologia": "Déficit congénito (muy raro); mutación G20210A (trombosis); baja sin vitamina K"
+                                        "items": [
+                                                {
+                                                        "k": "Afibrinogenemia",
+                                                        "v": "no hay fibrinógeno (hereditaria). Sangrados graves desde que se nace.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Disfibrinogenemia",
+                                                        "v": "hay fibrinógeno, pero defectuoso. Sangrados, trombosis o nada.",
+                                                        "ic": "🩸🧱"
+                                                },
+                                                {
+                                                        "k": "CID",
+                                                        "v": "la coagulación se enciende en todo el cuerpo y gasta el fibrinógeno. Trombos y hemorragias a la vez.",
+                                                        "ic": "🩸🧱"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
                                 },
-                                "x": 0.14,
-                                "y": 0.32,
-                                "scale": 1.1,
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": "pop",
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ],
+                "callout": {
+                        "texto": "FACTOR I · FIBRINÓGENO",
+                        "x": 0.4,
+                        "y": 0.49,
+                        "flechaDir": "up",
+                        "delay": 550
+                }
+        },
+        {
+                "fondo": "F07",
+                "overlay": null,
+                "mapa": {
+                        "factores": [
+                                "I"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fI",
+                                "img": "A01",
+                                "nombre": "Factor I · Fibrinógeno",
+                                "desc": "Los ladrillos del coágulo",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Afibrinogenemia",
+                                                        "v": "no hay fibrinógeno (hereditaria). Sangrados graves desde que se nace.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Disfibrinogenemia",
+                                                        "v": "hay fibrinógeno, pero defectuoso. Sangrados, trombosis o nada.",
+                                                        "ic": "🩸🧱"
+                                                },
+                                                {
+                                                        "k": "CID",
+                                                        "v": "la coagulación se enciende en todo el cuerpo y gasta el fibrinógeno. Trombos y hemorragias a la vez.",
+                                                        "ic": "🩸🧱"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.28,
+                                "y": 0.3,
+                                "scale": 1.2,
                                 "entra": null,
                                 "anim": "float",
                                 "sinBadge": true
                         },
                         {
-                                "id": "f7",
-                                "img": "A09",
-                                "nombre": "Factor VII · Proconvertina",
-                                "desc": "Enciende la vía extrínseca",
-                                "ficha": {
-                                        "que": "Con el factor tisular, activa el X y el IX",
-                                        "donde": "Vía extrínseca",
-                                        "patologia": "Déficit de factor VII; es el primero en bajar con Sintrom"
-                                },
-                                "x": 0.38,
-                                "y": 0.32,
-                                "scale": 1.1,
-                                "entra": null,
+                                "id": "red",
+                                "img": "A02",
+                                "nombre": "Red de fibrina",
+                                "desc": "Fibrina: los hilos de la red",
+                                "x": 0.58,
+                                "y": 0.3,
+                                "scale": 1.2,
+                                "entra": "pop",
                                 "anim": "float",
                                 "sinBadge": true
-                        },
+                        }
+                ]
+        },
+        {
+                "fondo": "F07",
+                "overlay": null,
+                "mapa": {
+                        "factores": [
+                                "I"
+                        ]
+                },
+                "personajes": [
                         {
-                                "id": "f9",
-                                "img": "A11",
-                                "nombre": "Factor IX · Christmas",
-                                "desc": "Su déficit es la hemofilia B",
+                                "id": "fI",
+                                "img": "A01",
+                                "nombre": "Factor I · Fibrinógeno",
+                                "desc": "Los ladrillos del coágulo",
                                 "ficha": {
-                                        "que": "Con el VIII, activa el X",
-                                        "donde": "Vía intrínseca",
-                                        "patologia": "Hemofilia B"
+                                        "items": [
+                                                {
+                                                        "k": "Afibrinogenemia",
+                                                        "v": "no hay fibrinógeno (hereditaria). Sangrados graves desde que se nace.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Disfibrinogenemia",
+                                                        "v": "hay fibrinógeno, pero defectuoso. Sangrados, trombosis o nada.",
+                                                        "ic": "🩸🧱"
+                                                },
+                                                {
+                                                        "k": "CID",
+                                                        "v": "la coagulación se enciende en todo el cuerpo y gasta el fibrinógeno. Trombos y hemorragias a la vez.",
+                                                        "ic": "🩸🧱"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
                                 },
-                                "x": 0.62,
-                                "y": 0.32,
-                                "scale": 1.1,
-                                "entra": null,
-                                "anim": "float",
-                                "sinBadge": true
-                        },
-                        {
-                                "id": "f10",
-                                "img": "A12",
-                                "nombre": "Factor X · Stuart-Prower",
-                                "desc": "Punto de encuentro de las dos vías",
-                                "ficha": {
-                                        "que": "Con el V, convierte la protrombina en trombina",
-                                        "donde": "Vía común (unión de vías)",
-                                        "patologia": "Déficit de factor X; diana del apixabán y rivaroxabán"
-                                },
-                                "x": 0.86,
-                                "y": 0.32,
-                                "scale": 1.1,
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
                                 "entra": null,
                                 "anim": "float",
                                 "sinBadge": true
@@ -1235,20 +842,1805 @@ window.PIZARRA_DATA = {
                 ]
         },
         {
-                "fondo": "F08",
+                "fondo": "F07",
                 "overlay": null,
                 "fondoAnim": "slide-up",
-                "personajes": []
-        },
-        {
-                "fondo": "F08",
-                "overlay": null,
-                "shakeStage": true,
                 "burst": {
-                        "x": 0.5,
-                        "y": 0.4,
+                        "x": 0.4,
+                        "y": 0.3,
                         "tipo": "spark"
                 },
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fII",
+                                "img": "A03",
+                                "nombre": "Factor II · Protrombina",
+                                "desc": "Forma dormida de la trombina",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Déficit de protrombina",
+                                                        "v": "rarísimo. Hematomas y sangrados de nariz, encías y tras cirugías.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Mutación G20210A",
+                                                        "v": "hay protrombina de más. Trombosis venosa y embolia pulmonar.",
+                                                        "ic": "🧱"
+                                                },
+                                                {
+                                                        "k": "Enfermedad hemorrágica del recién nacido",
+                                                        "v": "falta vitamina K. Por eso se les pone al nacer.",
+                                                        "ic": "🩸"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": "pop",
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ],
+                "callout": {
+                        "texto": "FACTOR II · PROTROMBINA",
+                        "x": 0.4,
+                        "y": 0.49,
+                        "flechaDir": "up",
+                        "delay": 550
+                }
+        },
+        {
+                "fondo": "F07",
+                "overlay": null,
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fII",
+                                "img": "A03",
+                                "nombre": "Factor II · Protrombina",
+                                "desc": "Forma dormida de la trombina",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Déficit de protrombina",
+                                                        "v": "rarísimo. Hematomas y sangrados de nariz, encías y tras cirugías.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Mutación G20210A",
+                                                        "v": "hay protrombina de más. Trombosis venosa y embolia pulmonar.",
+                                                        "ic": "🧱"
+                                                },
+                                                {
+                                                        "k": "Enfermedad hemorrágica del recién nacido",
+                                                        "v": "falta vitamina K. Por eso se les pone al nacer.",
+                                                        "ic": "🩸"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.28,
+                                "y": 0.3,
+                                "scale": 1.2,
+                                "entra": null,
+                                "anim": "float",
+                                "sinBadge": true
+                        },
+                        {
+                                "id": "trom",
+                                "img": "A04",
+                                "nombre": "Trombina (IIa)",
+                                "desc": "La jefa de toda la coagulación",
+                                "x": 0.58,
+                                "y": 0.28,
+                                "scale": 1.35,
+                                "entra": "pop",
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ],
+                "callout": {
+                        "texto": "TROMBINA: LA JEFA",
+                        "x": 0.58,
+                        "y": 0.49,
+                        "flechaDir": "up",
+                        "delay": 550
+                }
+        },
+        {
+                "fondo": "F07",
+                "overlay": null,
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fII",
+                                "img": "A03",
+                                "nombre": "Factor II · Protrombina",
+                                "desc": "Forma dormida de la trombina",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Déficit de protrombina",
+                                                        "v": "rarísimo. Hematomas y sangrados de nariz, encías y tras cirugías.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Mutación G20210A",
+                                                        "v": "hay protrombina de más. Trombosis venosa y embolia pulmonar.",
+                                                        "ic": "🧱"
+                                                },
+                                                {
+                                                        "k": "Enfermedad hemorrágica del recién nacido",
+                                                        "v": "falta vitamina K. Por eso se les pone al nacer.",
+                                                        "ic": "🩸"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": null,
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ]
+        },
+        {
+                "fondo": "F03",
+                "overlay": null,
+                "fondoAnim": "slide-up",
+                "burst": {
+                        "x": 0.4,
+                        "y": 0.3,
+                        "tipo": "spark"
+                },
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fIII",
+                                "img": "A05",
+                                "nombre": "Factor III · Factor tisular",
+                                "desc": "La alarma escondida",
+                                "ficha": {
+                                        "nota": "no se conoce su déficit; los problemas son por exceso.",
+                                        "items": [
+                                                {
+                                                        "k": "CID por sepsis",
+                                                        "v": "las bacterias sacan factor tisular dentro de los vasos.",
+                                                        "ic": "🩸🧱"
+                                                },
+                                                {
+                                                        "k": "Síndrome de Trousseau",
+                                                        "v": "tumores que lo fabrican y dan trombos de repetición.",
+                                                        "ic": "🧱"
+                                                },
+                                                {
+                                                        "k": "Infarto e ictus",
+                                                        "v": "se rompe una placa de ateroma cargada de factor tisular y se forma un trombo.",
+                                                        "ic": "🧱"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": "pop",
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ],
+                "callout": {
+                        "texto": "FACTOR III · FACTOR TISULAR",
+                        "x": 0.4,
+                        "y": 0.49,
+                        "flechaDir": "up",
+                        "delay": 550
+                }
+        },
+        {
+                "fondo": "F03",
+                "overlay": null,
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fIII",
+                                "img": "A05",
+                                "nombre": "Factor III · Factor tisular",
+                                "desc": "La alarma escondida",
+                                "ficha": {
+                                        "nota": "no se conoce su déficit; los problemas son por exceso.",
+                                        "items": [
+                                                {
+                                                        "k": "CID por sepsis",
+                                                        "v": "las bacterias sacan factor tisular dentro de los vasos.",
+                                                        "ic": "🩸🧱"
+                                                },
+                                                {
+                                                        "k": "Síndrome de Trousseau",
+                                                        "v": "tumores que lo fabrican y dan trombos de repetición.",
+                                                        "ic": "🧱"
+                                                },
+                                                {
+                                                        "k": "Infarto e ictus",
+                                                        "v": "se rompe una placa de ateroma cargada de factor tisular y se forma un trombo.",
+                                                        "ic": "🧱"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": null,
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ]
+        },
+        {
+                "fondo": "F03",
+                "overlay": null,
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fIII",
+                                "img": "A05",
+                                "nombre": "Factor III · Factor tisular",
+                                "desc": "La alarma escondida",
+                                "ficha": {
+                                        "nota": "no se conoce su déficit; los problemas son por exceso.",
+                                        "items": [
+                                                {
+                                                        "k": "CID por sepsis",
+                                                        "v": "las bacterias sacan factor tisular dentro de los vasos.",
+                                                        "ic": "🩸🧱"
+                                                },
+                                                {
+                                                        "k": "Síndrome de Trousseau",
+                                                        "v": "tumores que lo fabrican y dan trombos de repetición.",
+                                                        "ic": "🧱"
+                                                },
+                                                {
+                                                        "k": "Infarto e ictus",
+                                                        "v": "se rompe una placa de ateroma cargada de factor tisular y se forma un trombo.",
+                                                        "ic": "🧱"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": null,
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ]
+        },
+        {
+                "fondo": "F06",
+                "overlay": null,
+                "fondoAnim": "slide-up",
+                "burst": {
+                        "x": 0.4,
+                        "y": 0.3,
+                        "tipo": "spark"
+                },
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III",
+                                "IV"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fIV",
+                                "img": "A06",
+                                "nombre": "Factor IV · Calcio",
+                                "desc": "Calcio: el velcro",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Transfusión masiva",
+                                                        "v": "el citrato de las bolsas secuestra el calcio y se sangra más.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Hipoparatiroidismo",
+                                                        "v": "poco calcio. Antes fallan músculos y corazón (calambres, arritmias).",
+                                                        "ic": ""
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": "pop",
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ],
+                "callout": {
+                        "texto": "FACTOR IV · CALCIO",
+                        "x": 0.4,
+                        "y": 0.49,
+                        "flechaDir": "up",
+                        "delay": 550
+                }
+        },
+        {
+                "fondo": "F06",
+                "overlay": null,
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III",
+                                "IV"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fIV",
+                                "img": "A06",
+                                "nombre": "Factor IV · Calcio",
+                                "desc": "Calcio: el velcro",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Transfusión masiva",
+                                                        "v": "el citrato de las bolsas secuestra el calcio y se sangra más.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Hipoparatiroidismo",
+                                                        "v": "poco calcio. Antes fallan músculos y corazón (calambres, arritmias).",
+                                                        "ic": ""
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": null,
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ]
+        },
+        {
+                "fondo": "F06",
+                "overlay": null,
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III",
+                                "IV"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fIV",
+                                "img": "A06",
+                                "nombre": "Factor IV · Calcio",
+                                "desc": "Calcio: el velcro",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Transfusión masiva",
+                                                        "v": "el citrato de las bolsas secuestra el calcio y se sangra más.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Hipoparatiroidismo",
+                                                        "v": "poco calcio. Antes fallan músculos y corazón (calambres, arritmias).",
+                                                        "ic": ""
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": null,
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ]
+        },
+        {
+                "fondo": "F05",
+                "overlay": null,
+                "fondoAnim": "slide-up",
+                "burst": {
+                        "x": 0.4,
+                        "y": 0.3,
+                        "tipo": "spark"
+                },
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III",
+                                "IV",
+                                "V"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fV",
+                                "img": "A07",
+                                "nombre": "Factor V · Proacelerina",
+                                "desc": "Cofactor: el ayudante",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Factor V Leiden",
+                                                        "v": "la proteína C no lo apaga. La trombofilia hereditaria más frecuente en Europa.",
+                                                        "ic": "🧱"
+                                                },
+                                                {
+                                                        "k": "Parahemofilia",
+                                                        "v": "falta factor V. Sangrados de nariz, encías, reglas y tras cirugías.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Déficit combinado V + VIII",
+                                                        "v": "bajan los dos a la vez. Sangrados leves o moderados.",
+                                                        "ic": "🩸"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": "pop",
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ],
+                "callout": {
+                        "texto": "FACTOR V · PROACELERINA",
+                        "x": 0.4,
+                        "y": 0.49,
+                        "flechaDir": "up",
+                        "delay": 550
+                }
+        },
+        {
+                "fondo": "F05",
+                "overlay": null,
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III",
+                                "IV",
+                                "V"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fV",
+                                "img": "A07",
+                                "nombre": "Factor V · Proacelerina",
+                                "desc": "Cofactor: el ayudante",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Factor V Leiden",
+                                                        "v": "la proteína C no lo apaga. La trombofilia hereditaria más frecuente en Europa.",
+                                                        "ic": "🧱"
+                                                },
+                                                {
+                                                        "k": "Parahemofilia",
+                                                        "v": "falta factor V. Sangrados de nariz, encías, reglas y tras cirugías.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Déficit combinado V + VIII",
+                                                        "v": "bajan los dos a la vez. Sangrados leves o moderados.",
+                                                        "ic": "🩸"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": null,
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ]
+        },
+        {
+                "fondo": "F05",
+                "overlay": null,
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III",
+                                "IV",
+                                "V"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fV",
+                                "img": "A07",
+                                "nombre": "Factor V · Proacelerina",
+                                "desc": "Cofactor: el ayudante",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Factor V Leiden",
+                                                        "v": "la proteína C no lo apaga. La trombofilia hereditaria más frecuente en Europa.",
+                                                        "ic": "🧱"
+                                                },
+                                                {
+                                                        "k": "Parahemofilia",
+                                                        "v": "falta factor V. Sangrados de nariz, encías, reglas y tras cirugías.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Déficit combinado V + VIII",
+                                                        "v": "bajan los dos a la vez. Sangrados leves o moderados.",
+                                                        "ic": "🩸"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": null,
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ]
+        },
+        {
+                "fondo": "F04",
+                "overlay": null,
+                "fondoAnim": "slide-up",
+                "burst": {
+                        "x": 0.4,
+                        "y": 0.3,
+                        "tipo": "spark"
+                },
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III",
+                                "IV",
+                                "V"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fVI",
+                                "img": "A08",
+                                "nombre": "Factor VI",
+                                "desc": "No existe",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "No existe",
+                                                        "v": "Se descubrió que era el factor V activado (Va) y se retiró de la lista. Un hueco vacío en la numeración."
+                                                }
+                                        ]
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": "pop",
+                                "anim": "float",
+                                "sinBadge": true,
+                                "tachado": true
+                        }
+                ],
+                "callout": {
+                        "texto": "FACTOR VI: NO EXISTE",
+                        "x": 0.4,
+                        "y": 0.49,
+                        "flechaDir": "up",
+                        "delay": 550
+                }
+        },
+        {
+                "fondo": "F03",
+                "overlay": null,
+                "fondoAnim": "slide-up",
+                "burst": {
+                        "x": 0.4,
+                        "y": 0.3,
+                        "tipo": "spark"
+                },
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III",
+                                "IV",
+                                "V",
+                                "VII"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fVII",
+                                "img": "A09",
+                                "nombre": "Factor VII · Proconvertina",
+                                "desc": "Compañero de la chispa",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Déficit congénito",
+                                                        "v": "el más frecuente de los raros. De sangrados leves a cerebrales; solo se alarga el TP.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Cirrosis",
+                                                        "v": "el hígado fabrica menos y el VII es el primero que baja.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Exceso de Sintrom",
+                                                        "v": "hemorragias. Por eso se controla con el INR.",
+                                                        "ic": "🩸"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": "pop",
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ],
+                "callout": {
+                        "texto": "FACTOR VII · PROCONVERTINA",
+                        "x": 0.4,
+                        "y": 0.49,
+                        "flechaDir": "up",
+                        "delay": 550
+                }
+        },
+        {
+                "fondo": "F03",
+                "overlay": null,
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III",
+                                "IV",
+                                "V",
+                                "VII"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fVII",
+                                "img": "A09",
+                                "nombre": "Factor VII · Proconvertina",
+                                "desc": "Compañero de la chispa",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Déficit congénito",
+                                                        "v": "el más frecuente de los raros. De sangrados leves a cerebrales; solo se alarga el TP.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Cirrosis",
+                                                        "v": "el hígado fabrica menos y el VII es el primero que baja.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Exceso de Sintrom",
+                                                        "v": "hemorragias. Por eso se controla con el INR.",
+                                                        "ic": "🩸"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": null,
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ]
+        },
+        {
+                "fondo": "F03",
+                "overlay": null,
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III",
+                                "IV",
+                                "V",
+                                "VII"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fVII",
+                                "img": "A09",
+                                "nombre": "Factor VII · Proconvertina",
+                                "desc": "Compañero de la chispa",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Déficit congénito",
+                                                        "v": "el más frecuente de los raros. De sangrados leves a cerebrales; solo se alarga el TP.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Cirrosis",
+                                                        "v": "el hígado fabrica menos y el VII es el primero que baja.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Exceso de Sintrom",
+                                                        "v": "hemorragias. Por eso se controla con el INR.",
+                                                        "ic": "🩸"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": null,
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ]
+        },
+        {
+                "fondo": "F03",
+                "overlay": null,
+                "fondoAnim": "slide-up",
+                "burst": {
+                        "x": 0.4,
+                        "y": 0.3,
+                        "tipo": "spark"
+                },
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III",
+                                "IV",
+                                "V",
+                                "VII",
+                                "VIII"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fVIII",
+                                "img": "A10",
+                                "nombre": "Factor VIII · Antihemofílico A",
+                                "desc": "Cofactor protegido por von Willebrand",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Hemofilia A",
+                                                        "v": "ligada al cromosoma X, casi siempre en hombres. Sangrados en articulaciones y músculos.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Enfermedad de von Willebrand",
+                                                        "v": "el trastorno hemorrágico hereditario más frecuente. El VIII se destruye antes.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Hemofilia A adquirida",
+                                                        "v": "anticuerpos contra el propio VIII. Grandes hematomas en mayores o tras el parto.",
+                                                        "ic": "🩸"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.22,
+                                "y": 0.3,
+                                "scale": 1.2,
+                                "entra": "pop",
+                                "anim": "float",
+                                "sinBadge": true
+                        },
+                        {
+                                "id": "vw",
+                                "img": "A16",
+                                "nombre": "Factor de von Willebrand",
+                                "desc": "El guardaespaldas del factor VIII",
+                                "x": 0.55,
+                                "y": 0.3,
+                                "scale": 1.2,
+                                "entra": "slideRight",
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ],
+                "callout": {
+                        "texto": "VON WILLEBRAND PROTEGE AL VIII",
+                        "x": 0.55,
+                        "y": 0.49,
+                        "flechaDir": "up",
+                        "delay": 550
+                }
+        },
+        {
+                "fondo": "F03",
+                "overlay": null,
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III",
+                                "IV",
+                                "V",
+                                "VII",
+                                "VIII"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fVIII",
+                                "img": "A10",
+                                "nombre": "Factor VIII · Antihemofílico A",
+                                "desc": "Cofactor protegido por von Willebrand",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Hemofilia A",
+                                                        "v": "ligada al cromosoma X, casi siempre en hombres. Sangrados en articulaciones y músculos.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Enfermedad de von Willebrand",
+                                                        "v": "el trastorno hemorrágico hereditario más frecuente. El VIII se destruye antes.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Hemofilia A adquirida",
+                                                        "v": "anticuerpos contra el propio VIII. Grandes hematomas en mayores o tras el parto.",
+                                                        "ic": "🩸"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": null,
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ]
+        },
+        {
+                "fondo": "F03",
+                "overlay": null,
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III",
+                                "IV",
+                                "V",
+                                "VII",
+                                "VIII"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fVIII",
+                                "img": "A10",
+                                "nombre": "Factor VIII · Antihemofílico A",
+                                "desc": "Cofactor protegido por von Willebrand",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Hemofilia A",
+                                                        "v": "ligada al cromosoma X, casi siempre en hombres. Sangrados en articulaciones y músculos.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Enfermedad de von Willebrand",
+                                                        "v": "el trastorno hemorrágico hereditario más frecuente. El VIII se destruye antes.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Hemofilia A adquirida",
+                                                        "v": "anticuerpos contra el propio VIII. Grandes hematomas en mayores o tras el parto.",
+                                                        "ic": "🩸"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": null,
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ]
+        },
+        {
+                "fondo": "F04",
+                "overlay": null,
+                "fondoAnim": "slide-up",
+                "burst": {
+                        "x": 0.4,
+                        "y": 0.3,
+                        "tipo": "spark"
+                },
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III",
+                                "IV",
+                                "V",
+                                "VII",
+                                "VIII",
+                                "IX"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fIX",
+                                "img": "A11",
+                                "nombre": "Factor IX · Christmas",
+                                "desc": "Factor Christmas",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Hemofilia B",
+                                                        "v": "ligada al cromosoma X, menos frecuente que la A, mismos síntomas.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Hemofilia B Leyden",
+                                                        "v": "mejora sola tras la pubertad gracias a la testosterona.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Portadoras sintomáticas",
+                                                        "v": "mujeres con el IX bajo que también sangran.",
+                                                        "ic": "🩸"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": "pop",
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ],
+                "callout": {
+                        "texto": "FACTOR IX · CHRISTMAS",
+                        "x": 0.4,
+                        "y": 0.49,
+                        "flechaDir": "up",
+                        "delay": 550
+                }
+        },
+        {
+                "fondo": "F04",
+                "overlay": null,
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III",
+                                "IV",
+                                "V",
+                                "VII",
+                                "VIII",
+                                "IX"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fIX",
+                                "img": "A11",
+                                "nombre": "Factor IX · Christmas",
+                                "desc": "Factor Christmas",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Hemofilia B",
+                                                        "v": "ligada al cromosoma X, menos frecuente que la A, mismos síntomas.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Hemofilia B Leyden",
+                                                        "v": "mejora sola tras la pubertad gracias a la testosterona.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Portadoras sintomáticas",
+                                                        "v": "mujeres con el IX bajo que también sangran.",
+                                                        "ic": "🩸"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": null,
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ]
+        },
+        {
+                "fondo": "F04",
+                "overlay": null,
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III",
+                                "IV",
+                                "V",
+                                "VII",
+                                "VIII",
+                                "IX"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fIX",
+                                "img": "A11",
+                                "nombre": "Factor IX · Christmas",
+                                "desc": "Factor Christmas",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Hemofilia B",
+                                                        "v": "ligada al cromosoma X, menos frecuente que la A, mismos síntomas.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Hemofilia B Leyden",
+                                                        "v": "mejora sola tras la pubertad gracias a la testosterona.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Portadoras sintomáticas",
+                                                        "v": "mujeres con el IX bajo que también sangran.",
+                                                        "ic": "🩸"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": null,
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ]
+        },
+        {
+                "fondo": "F05",
+                "overlay": null,
+                "fondoAnim": "slide-up",
+                "burst": {
+                        "x": 0.4,
+                        "y": 0.3,
+                        "tipo": "spark"
+                },
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III",
+                                "IV",
+                                "V",
+                                "VII",
+                                "VIII",
+                                "IX",
+                                "X"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fX",
+                                "img": "A12",
+                                "nombre": "Factor X · Stuart-Prower",
+                                "desc": "El cruce de caminos",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Déficit congénito",
+                                                        "v": "muy raro y grave. Se alargan el TP y el TTPa.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Amiloidosis",
+                                                        "v": "el amiloide atrapa al factor X.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Exceso de anti-Xa (rivaroxabán, apixabán)",
+                                                        "v": "hemorragias. Antídoto: andexanet alfa.",
+                                                        "ic": "🩸"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": "pop",
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ],
+                "callout": {
+                        "texto": "FACTOR X · STUART-PROWER",
+                        "x": 0.4,
+                        "y": 0.49,
+                        "flechaDir": "up",
+                        "delay": 550
+                }
+        },
+        {
+                "fondo": "F05",
+                "overlay": null,
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III",
+                                "IV",
+                                "V",
+                                "VII",
+                                "VIII",
+                                "IX",
+                                "X"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fX",
+                                "img": "A12",
+                                "nombre": "Factor X · Stuart-Prower",
+                                "desc": "El cruce de caminos",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Déficit congénito",
+                                                        "v": "muy raro y grave. Se alargan el TP y el TTPa.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Amiloidosis",
+                                                        "v": "el amiloide atrapa al factor X.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Exceso de anti-Xa (rivaroxabán, apixabán)",
+                                                        "v": "hemorragias. Antídoto: andexanet alfa.",
+                                                        "ic": "🩸"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": null,
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ]
+        },
+        {
+                "fondo": "F05",
+                "overlay": null,
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III",
+                                "IV",
+                                "V",
+                                "VII",
+                                "VIII",
+                                "IX",
+                                "X"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fX",
+                                "img": "A12",
+                                "nombre": "Factor X · Stuart-Prower",
+                                "desc": "El cruce de caminos",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Déficit congénito",
+                                                        "v": "muy raro y grave. Se alargan el TP y el TTPa.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Amiloidosis",
+                                                        "v": "el amiloide atrapa al factor X.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Exceso de anti-Xa (rivaroxabán, apixabán)",
+                                                        "v": "hemorragias. Antídoto: andexanet alfa.",
+                                                        "ic": "🩸"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": null,
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ]
+        },
+        {
+                "fondo": "F06",
+                "overlay": null,
+                "fondoAnim": "slide-up",
+                "burst": {
+                        "x": 0.4,
+                        "y": 0.3,
+                        "tipo": "spark"
+                },
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III",
+                                "IV",
+                                "V",
+                                "VII",
+                                "VIII",
+                                "IX",
+                                "X",
+                                "XI"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fXI",
+                                "img": "A13",
+                                "nombre": "Factor XI · Antecedente tromboplastínico",
+                                "desc": "El amplificador",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Hemofilia C",
+                                                        "v": "no ligada al sexo. Sangra tras cirugías y extracciones de dientes.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Factor XI elevado",
+                                                        "v": "más riesgo de trombosis e ictus.",
+                                                        "ic": "🧱"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": "pop",
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ],
+                "callout": {
+                        "texto": "FACTOR XI · EL AMPLIFICADOR",
+                        "x": 0.4,
+                        "y": 0.49,
+                        "flechaDir": "up",
+                        "delay": 550
+                }
+        },
+        {
+                "fondo": "F06",
+                "overlay": null,
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III",
+                                "IV",
+                                "V",
+                                "VII",
+                                "VIII",
+                                "IX",
+                                "X",
+                                "XI"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fXI",
+                                "img": "A13",
+                                "nombre": "Factor XI · Antecedente tromboplastínico",
+                                "desc": "El amplificador",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Hemofilia C",
+                                                        "v": "no ligada al sexo. Sangra tras cirugías y extracciones de dientes.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Factor XI elevado",
+                                                        "v": "más riesgo de trombosis e ictus.",
+                                                        "ic": "🧱"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": null,
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ]
+        },
+        {
+                "fondo": "F06",
+                "overlay": null,
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III",
+                                "IV",
+                                "V",
+                                "VII",
+                                "VIII",
+                                "IX",
+                                "X",
+                                "XI"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fXI",
+                                "img": "A13",
+                                "nombre": "Factor XI · Antecedente tromboplastínico",
+                                "desc": "El amplificador",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Hemofilia C",
+                                                        "v": "no ligada al sexo. Sangra tras cirugías y extracciones de dientes.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Factor XI elevado",
+                                                        "v": "más riesgo de trombosis e ictus.",
+                                                        "ic": "🧱"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": null,
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ]
+        },
+        {
+                "fondo": "F06",
+                "overlay": null,
+                "fondoAnim": "slide-up",
+                "burst": {
+                        "x": 0.4,
+                        "y": 0.3,
+                        "tipo": "spark"
+                },
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III",
+                                "IV",
+                                "V",
+                                "VII",
+                                "VIII",
+                                "IX",
+                                "X",
+                                "XI",
+                                "XII"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fXII",
+                                "img": "A14",
+                                "nombre": "Factor XII · Hageman",
+                                "desc": "Arranca la vía intrínseca",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Déficit de XII",
+                                                        "v": "no sangra. Se descubre en un preoperatorio por un TTPa alargado.",
+                                                        "ic": ""
+                                                },
+                                                {
+                                                        "k": "Angioedema hereditario",
+                                                        "v": "el XII se activa de más. Hinchazón de cara, labios y garganta.",
+                                                        "ic": ""
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": "pop",
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ],
+                "callout": {
+                        "texto": "FACTOR XII · HAGEMAN",
+                        "x": 0.4,
+                        "y": 0.49,
+                        "flechaDir": "up",
+                        "delay": 550
+                }
+        },
+        {
+                "fondo": "F06",
+                "overlay": null,
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III",
+                                "IV",
+                                "V",
+                                "VII",
+                                "VIII",
+                                "IX",
+                                "X",
+                                "XI",
+                                "XII"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fXII",
+                                "img": "A14",
+                                "nombre": "Factor XII · Hageman",
+                                "desc": "Arranca la vía intrínseca",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Déficit de XII",
+                                                        "v": "no sangra. Se descubre en un preoperatorio por un TTPa alargado.",
+                                                        "ic": ""
+                                                },
+                                                {
+                                                        "k": "Angioedema hereditario",
+                                                        "v": "el XII se activa de más. Hinchazón de cara, labios y garganta.",
+                                                        "ic": ""
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": null,
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ]
+        },
+        {
+                "fondo": "F06",
+                "overlay": null,
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III",
+                                "IV",
+                                "V",
+                                "VII",
+                                "VIII",
+                                "IX",
+                                "X",
+                                "XI",
+                                "XII"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fXII",
+                                "img": "A14",
+                                "nombre": "Factor XII · Hageman",
+                                "desc": "Arranca la vía intrínseca",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Déficit de XII",
+                                                        "v": "no sangra. Se descubre en un preoperatorio por un TTPa alargado.",
+                                                        "ic": ""
+                                                },
+                                                {
+                                                        "k": "Angioedema hereditario",
+                                                        "v": "el XII se activa de más. Hinchazón de cara, labios y garganta.",
+                                                        "ic": ""
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": null,
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ]
+        },
+        {
+                "fondo": "F07",
+                "overlay": null,
+                "fondoAnim": "slide-up",
+                "burst": {
+                        "x": 0.4,
+                        "y": 0.3,
+                        "tipo": "spark"
+                },
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III",
+                                "IV",
+                                "V",
+                                "VII",
+                                "VIII",
+                                "IX",
+                                "X",
+                                "XI",
+                                "XII",
+                                "XIII"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fXIII",
+                                "img": "A15",
+                                "nombre": "Factor XIII · Estabilizador de la fibrina",
+                                "desc": "El que grapa la fibrina",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Déficit congénito",
+                                                        "v": "el coágulo se deshace. Sangrado del cordón, mala cicatrización; TP y TTPa normales.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Déficit adquirido",
+                                                        "v": "se gasta (cirugía, CID) o lo bloquean anticuerpos. Sangrados horas después.",
+                                                        "ic": "🩸"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": "pop",
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ],
+                "callout": {
+                        "texto": "FACTOR XIII · EL ESTABILIZADOR",
+                        "x": 0.4,
+                        "y": 0.49,
+                        "flechaDir": "up",
+                        "delay": 550
+                }
+        },
+        {
+                "fondo": "F07",
+                "overlay": null,
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III",
+                                "IV",
+                                "V",
+                                "VII",
+                                "VIII",
+                                "IX",
+                                "X",
+                                "XI",
+                                "XII",
+                                "XIII"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fXIII",
+                                "img": "A15",
+                                "nombre": "Factor XIII · Estabilizador de la fibrina",
+                                "desc": "El que grapa la fibrina",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Déficit congénito",
+                                                        "v": "el coágulo se deshace. Sangrado del cordón, mala cicatrización; TP y TTPa normales.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Déficit adquirido",
+                                                        "v": "se gasta (cirugía, CID) o lo bloquean anticuerpos. Sangrados horas después.",
+                                                        "ic": "🩸"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.28,
+                                "y": 0.3,
+                                "scale": 1.2,
+                                "entra": null,
+                                "anim": "float",
+                                "sinBadge": true
+                        },
+                        {
+                                "id": "red",
+                                "img": "A02",
+                                "nombre": "Red de fibrina",
+                                "desc": "La red que el XIII grapa",
+                                "x": 0.58,
+                                "y": 0.3,
+                                "scale": 1.2,
+                                "entra": "pop",
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ]
+        },
+        {
+                "fondo": "F07",
+                "overlay": null,
+                "mapa": {
+                        "factores": [
+                                "I",
+                                "II",
+                                "III",
+                                "IV",
+                                "V",
+                                "VII",
+                                "VIII",
+                                "IX",
+                                "X",
+                                "XI",
+                                "XII",
+                                "XIII"
+                        ]
+                },
+                "personajes": [
+                        {
+                                "id": "fXIII",
+                                "img": "A15",
+                                "nombre": "Factor XIII · Estabilizador de la fibrina",
+                                "desc": "El que grapa la fibrina",
+                                "ficha": {
+                                        "items": [
+                                                {
+                                                        "k": "Déficit congénito",
+                                                        "v": "el coágulo se deshace. Sangrado del cordón, mala cicatrización; TP y TTPa normales.",
+                                                        "ic": "🩸"
+                                                },
+                                                {
+                                                        "k": "Déficit adquirido",
+                                                        "v": "se gasta (cirugía, CID) o lo bloquean anticuerpos. Sangrados horas después.",
+                                                        "ic": "🩸"
+                                                }
+                                        ],
+                                        "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
+                                },
+                                "x": 0.4,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": null,
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ]
+        },
+        {
+                "fondo": "F05",
+                "overlay": null,
+                "fondoAnim": "slide-up",
+                "decorado": "juego_zonas",
                 "personajes": []
         },
         {
@@ -1260,22 +2652,25 @@ window.PIZARRA_DATA = {
                         "y": 0.4,
                         "tipo": "gold"
                 },
-                "personajes": []
-        },
-        {
-                "fondo": "F09",
-                "overlay": null,
-                "burst": {
+                "personajes": [],
+                "callout": {
+                        "texto": "PLASMINA · FIBRINÓLISIS",
                         "x": 0.5,
-                        "y": 0.4,
-                        "tipo": "gold"
-                },
+                        "y": 0.33,
+                        "flechaDir": "up",
+                        "delay": 550
+                }
+        },
+        {
+                "fondo": "F09",
+                "overlay": null,
+                "decorado": "equilibrio",
                 "personajes": []
         },
         {
                 "fondo": "F09",
                 "overlay": null,
-                "decorado": "bibliografia",
+                "decorado": "final",
                 "burst": {
                         "x": 0.5,
                         "y": 0.35,

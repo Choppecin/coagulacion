@@ -76,7 +76,7 @@ class PizarraEngine {
   // =========================================================================
 
   iniciarIntro() {
-    const textoCompleto = "Hola, profe, esta es mi infografía/novela visual de la coagulación sanguínea.\n\nVes recorriendo los capítulos para descubrir la historia completa.";
+    const textoCompleto = "Hola, profe, esta es mi infografía/novela visual de los factores de coagulación.\n\nVes recorriendo los capítulos para descubrir la historia completa.";
     this.introTextEl.textContent = '';
     this.introTyping = true;
     let i = 0;
@@ -287,6 +287,8 @@ class PizarraEngine {
     if (this.stageParticles) this.stageParticles.innerHTML = '';
     if (this.stageDecorations) this.stageDecorations.innerHTML = '';
     this.cerrarFichaPersonaje();
+    this.renderizarMapa(null);
+    this.juegoBloqueo = false;
     this.actualizarUI();
     this.actualizarLineaConectora();
 
@@ -409,126 +411,233 @@ class PizarraEngine {
   renderizarDecorados(decoradoTipo) {
     if (!this.stageDecorations) return;
     this.stageDecorations.innerHTML = '';
+    this.juegoBloqueo = false;
     if (!decoradoTipo) return;
 
-    if (decoradoTipo === 'dos_caminos') {
-      const banner = document.createElement('div');
-      banner.className = 'two-paths-banner';
-      banner.innerHTML = `
-        <div class="path-badge innata">
-          <div class="path-title">Respuesta Innata</div>
-          <div class="path-desc">Rápida · Inespecífica · Inmediata desde el nacimiento</div>
-        </div>
-        <div class="path-badge adaptativa">
-          <div class="path-title">Respuesta Adaptativa</div>
-          <div class="path-desc">Específica · Más eficaz · Genera memoria duradera</div>
-        </div>
-      `;
-      this.stageDecorations.appendChild(banner);
-    } else if (decoradoTipo === 'barreras') {
-      const pills = document.createElement('div');
-      pills.className = 'barriers-pill-row';
-      pills.innerHTML = `
-        <div class="barrier-pill"><span>🛡️</span> Piel y Queratina</div>
-        <div class="barrier-pill"><span>💧</span> Cilios y Mucosas</div>
-        <div class="barrier-pill"><span>🦠</span> Microbiota Comensal</div>
-      `;
-      this.stageDecorations.appendChild(pills);
-    } else if (decoradoTipo === 'linajes') {
-      const banner = document.createElement('div');
-      banner.className = 'two-paths-banner';
-      banner.innerHTML = `
-        <div class="path-badge mieloide">
-          <div class="path-title">Progenitor Mieloide</div>
-          <div class="path-desc">Inmunidad Innata · Granulocitos, Monocitos/Macrófagos y Dendríticas</div>
-        </div>
-        <div class="path-badge linfoide">
-          <div class="path-title">Progenitor Linfoide</div>
-          <div class="path-desc">Inmunidad Adaptativa (Linfocitos B y T) + Células NK (Innata)</div>
-        </div>
-      `;
-      this.stageDecorations.appendChild(banner);
+    if (decoradoTipo === 'portada') {
+      const box = document.createElement('div');
+      box.className = 'portada-decor';
+      box.innerHTML = `
+        <svg class="portada-gota" viewBox="0 0 100 130" width="150" height="195" aria-hidden="true">
+          <path d="M50 6 C50 6 12 56 12 84 a38 38 0 0 0 76 0 C88 56 50 6 50 6 Z" fill="#e11d48" stroke="#9f1239" stroke-width="4"/>
+          <path d="M30 80 a20 20 0 0 0 14 22" fill="none" stroke="#fda4af" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+        <svg class="portada-tirita" viewBox="0 0 200 70" width="260" height="91" aria-hidden="true">
+          <g transform="rotate(-14 100 35)">
+            <rect x="8" y="12" width="184" height="46" rx="23" fill="#f5c9a0" stroke="#c28e5c" stroke-width="3"/>
+            <rect x="72" y="12" width="56" height="46" fill="#fde7cf" stroke="#c28e5c" stroke-width="2"/>
+            <circle cx="30" cy="25" r="2.5" fill="#c28e5c"/><circle cx="30" cy="45" r="2.5" fill="#c28e5c"/>
+            <circle cx="170" cy="25" r="2.5" fill="#c28e5c"/><circle cx="170" cy="45" r="2.5" fill="#c28e5c"/>
+          </g>
+        </svg>
+        <button class="portada-btn" type="button">Empezar</button>`;
+      box.querySelector('.portada-btn').addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        this.avanzarNarracion();
+      });
+      this.stageDecorations.appendChild(box);
     } else if (decoradoTipo === 'equilibrio') {
       const banner = document.createElement('div');
       banner.className = 'two-paths-banner';
       banner.innerHTML = `
-        <div class="path-badge adaptativa">
-          <div class="path-title">Coagula dentro del vaso</div>
-          <div class="path-desc">Trombo</div>
-        </div>
         <div class="path-badge innata">
-          <div class="path-title">No coagula en la herida</div>
-          <div class="path-desc">Desangrado</div>
+          <div class="path-title">Falta algún factor</div>
+          <div class="path-desc">🩸 Sangramos de más (hemofilias)</div>
         </div>
-      `;
+        <div class="path-badge adaptativa">
+          <div class="path-title">Sobra o no se apaga</div>
+          <div class="path-desc">🧱 Coagulamos de más: trombos, infarto, ictus</div>
+        </div>`;
       this.stageDecorations.appendChild(banner);
-    } else if (decoradoTipo === 'vias_coagulacion') {
-      const banner = document.createElement('div');
-      banner.className = 'two-paths-banner';
-      banner.innerHTML = `
-        <div class="path-badge clasica">
-          <div class="path-title">Vía extrínseca</div>
-          <div class="path-desc">Empieza con el factor tisular (III)</div>
-        </div>
-        <div class="path-badge alterna">
-          <div class="path-title">Vía intrínseca</div>
-          <div class="path-desc">Empieza con el factor XII</div>
-        </div>
-        <div class="path-badge lectinas">
-          <div class="path-title">Vía común</div>
-          <div class="path-desc">Desde el factor X hasta la fibrina</div>
-        </div>
-      `;
-      this.stageDecorations.appendChild(banner);
-    } else if (decoradoTipo === 'fases_celular') {
-      const banner = document.createElement('div');
-      banner.className = 'two-paths-banner';
-      banner.innerHTML = `
-        <div class="path-badge clasica">
-          <div class="path-title">Iniciación</div>
-          <div class="path-desc">El factor tisular enciende la chispa</div>
-        </div>
-        <div class="path-badge alterna">
-          <div class="path-title">Amplificación</div>
-          <div class="path-desc">La trombina avisa a todos</div>
-        </div>
-        <div class="path-badge lectinas">
-          <div class="path-title">Propagación</div>
-          <div class="path-desc">Explosión de trombina sobre las plaquetas</div>
-        </div>
-      `;
-      this.stageDecorations.appendChild(banner);
-    } else if (decoradoTipo === 'bibliografia') {
+    } else if (decoradoTipo === 'juego_zonas') {
+      this.renderizarJuego();
+    } else if (decoradoTipo === 'final') {
       const box = document.createElement('div');
-      box.className = 'biblio-box';
+      box.className = 'final-botones';
       box.innerHTML = `
-        <div class="biblio-title">Bibliografía</div>
-        <ul>
-          <li>Hall JE, Hall ME. <em>Guyton y Hall. Tratado de Fisiología Médica</em>. Capítulo de hemostasia y coagulación sanguínea.</li>
-          <li>Hoffman M, Monroe DM. A cell-based model of hemostasis. <em>Thromb Haemost</em>. 2001;85(6):958-65.</li>
-          <li>Tortora GJ, Derrickson B. <em>Principios de Anatomía y Fisiología</em>. Capítulo de la sangre.</li>
-        </ul>
-      `;
+        <button class="final-btn" id="btn-reiniciar" type="button">Reiniciar</button>
+        <button class="final-btn principal" id="btn-resumen" type="button">Ver infografía resumen</button>`;
+      box.querySelector('#btn-reiniciar').addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        this.reproducirSonido('click');
+        this.mostrarLineaNarracion(0);
+      });
+      box.querySelector('#btn-resumen').addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        this.abrirResumen();
+      });
       this.stageDecorations.appendChild(box);
-    } else if (decoradoTipo === 'vias_complemento') {
-      const banner = document.createElement('div');
-      banner.className = 'two-paths-banner';
-      banner.innerHTML = `
-        <div class="path-badge clasica">
-          <div class="path-title">Vía Clásica</div>
-          <div class="path-desc">Activada por complejos Anticuerpo–Antígeno</div>
-        </div>
-        <div class="path-badge alterna">
-          <div class="path-title">Vía Alterna</div>
-          <div class="path-desc">Directamente sobre la superficie del microorganismo</div>
-        </div>
-        <div class="path-badge lectinas">
-          <div class="path-title">Vía Lectinas</div>
-          <div class="path-desc">Reconocimiento de manosa y azúcares patógenos</div>
-        </div>
-      `;
-      this.stageDecorations.appendChild(banner);
     }
+  }
+
+  // Mapa de las tres zonas (extrínseca / intrínseca / común) con los factores ya presentados
+  renderizarMapa(m) {
+    let el = document.getElementById('pathway-map');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'pathway-map';
+      this.zoomedOverlay.appendChild(el);
+    }
+    if (!m) {
+      el.style.display = 'none';
+      el.innerHTML = '';
+      this._mapaPrev = new Set();
+      return;
+    }
+    const data = window.PIZARRA_DATA;
+    const prev = this._mapaPrev || new Set();
+    const zonas = [
+      ['extrinseca', 'Vía extrínseca', 'Arranca con algo de fuera de la sangre'],
+      ['intrinseca', 'Vía intrínseca', 'Arranca con algo de dentro'],
+      ['comun', 'Vía común', 'Aquí se juntan y se fabrica la fibrina']
+    ];
+    const icono = (k) => {
+      const f = data.MAPA[k];
+      return `<div class="mapa-icon ${prev.has(k) ? '' : 'nuevo'}" title="Factor ${f.rom}"><img src="${data.ASSETS[f.img]}" alt="Factor ${f.rom}"><span>${f.rom}</span></div>`;
+    };
+    let html = `<div class="mapa-zonas">`;
+    zonas.forEach(([id, nombre, desc]) => {
+      const ks = m.factores.filter(k => data.MAPA[k].zona === id);
+      html += `<div class="mapa-zona ${id}"><div class="mapa-zona-titulo">${nombre}</div>${m.grande ? `<div class="mapa-zona-desc">${desc}</div>` : ''}<div class="mapa-iconos">${ks.map(icono).join('')}</div></div>`;
+    });
+    html += `</div>`;
+    const todas = m.factores.filter(k => data.MAPA[k].zona === 'todas');
+    html += `<div class="mapa-todas ${todas.length ? 'activa' : ''}"><span>Todas las vías</span>${todas.map(icono).join('')}</div>`;
+    el.className = m.grande ? 'big' : 'mini';
+    el.innerHTML = html;
+    el.style.display = 'block';
+    this._mapaPrev = new Set(m.factores);
+  }
+
+  // ----- Minijuego: ¿dónde actúa? (arrastrar fichas a su zona; pointer events) -----
+  renderizarJuego() {
+    const data = window.PIZARRA_DATA;
+    const J = data.JUEGO;
+    this.juegoBloqueo = true;
+    this.juegoColocadas = 0;
+    const wrap = document.createElement('div');
+    wrap.className = 'juego-wrap';
+    wrap.innerHTML = `
+      <div class="juego-zonas">
+        ${J.zonas.map(z => `<div class="juego-zona ${z.id}" data-zona="${z.id}"><div class="jz-titulo">${z.nombre}</div><div class="jz-desc">${z.desc}</div><div class="jz-slots"></div></div>`).join('')}
+      </div>
+      <div class="juego-bandeja"></div>
+      <div class="juego-pie"><span class="juego-contador">0 / ${J.fichas.length}</span><button class="juego-saltar" type="button">Saltar</button></div>
+      <svg class="juego-fibrina" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="juego-exito">¡Coágulo formado!</div>`;
+    this.stageDecorations.appendChild(wrap);
+    this.juegoEl = wrap;
+
+    const bandeja = wrap.querySelector('.juego-bandeja');
+    const fichas = J.fichas.slice();
+    for (let i = fichas.length - 1; i > 0; i--) {
+      const r = (i * 7 + 3) % (i + 1);
+      [fichas[i], fichas[r]] = [fichas[r], fichas[i]];
+    }
+    fichas.forEach(f => {
+      const chip = document.createElement('div');
+      chip.className = 'juego-ficha';
+      chip.dataset.key = f.key;
+      chip.dataset.zona = f.zona;
+      chip.innerHTML = `<img src="${data.ASSETS[f.img]}" alt="Factor ${f.rom}" draggable="false"><span>${f.rom}</span>`;
+      this.activarFicha(chip, wrap);
+      bandeja.appendChild(chip);
+    });
+    wrap.querySelector('.juego-saltar').addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      wrap.querySelectorAll('.juego-ficha:not(.colocada)').forEach(c => this.juegoColocar(c, c.dataset.zona, wrap));
+    });
+  }
+
+  activarFicha(chip, wrap) {
+    let drag = null;
+    chip.addEventListener('pointerdown', (e) => {
+      if (chip.classList.contains('colocada') || chip.classList.contains('error')) return;
+      e.preventDefault();
+      try { chip.setPointerCapture(e.pointerId); } catch (err) {}
+      drag = { sx: e.clientX, sy: e.clientY };
+      chip.classList.add('arrastrando');
+      chip.style.transition = 'none';
+    });
+    chip.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      chip.style.transform = `translate(${e.clientX - drag.sx}px, ${e.clientY - drag.sy}px) scale(1.15)`;
+    });
+    const soltar = (e) => {
+      if (!drag) return;
+      drag = null;
+      chip.classList.remove('arrastrando');
+      try { chip.releasePointerCapture(e.pointerId); } catch (err) {}
+      const els = document.elementsFromPoint(e.clientX, e.clientY);
+      const zona = els.find(n => n.classList && n.classList.contains('juego-zona'));
+      if (zona && zona.dataset.zona === chip.dataset.zona) {
+        this.juegoColocar(chip, zona.dataset.zona, wrap);
+      } else if (zona) {
+        this.reproducirSonido('whoosh_out');
+        chip.classList.add('error');
+        setTimeout(() => {
+          chip.classList.remove('error');
+          chip.style.transition = 'transform 0.3s ease';
+          chip.style.transform = '';
+        }, 480);
+      } else {
+        chip.style.transition = 'transform 0.3s ease';
+        chip.style.transform = '';
+      }
+    };
+    chip.addEventListener('pointerup', soltar);
+    chip.addEventListener('pointercancel', soltar);
+  }
+
+  juegoColocar(chip, zonaId, wrap) {
+    const slots = wrap.querySelector(`.juego-zona[data-zona="${zonaId}"] .jz-slots`);
+    if (!slots || chip.classList.contains('colocada')) return;
+    chip.style.transition = 'none';
+    chip.style.transform = '';
+    chip.classList.add('colocada');
+    slots.appendChild(chip);
+    this.reproducirSonido('pop');
+    this.juegoColocadas = (this.juegoColocadas || 0) + 1;
+    const total = window.PIZARRA_DATA.JUEGO.fichas.length;
+    wrap.querySelector('.juego-contador').textContent = `${this.juegoColocadas} / ${total}`;
+    if (this.juegoColocadas >= total) this.juegoCompletar(wrap);
+  }
+
+  juegoCompletar(wrap) {
+    this.juegoBloqueo = false;
+    const svg = wrap.querySelector('.juego-fibrina');
+    let paths = '';
+    for (let i = 0; i < 9; i++) {
+      const a = 4 + i * 11.5;
+      paths += `<path class="hilo" style="animation-delay:${i * 0.12}s" d="M${a} 2 Q${50 + (i - 4) * 4} 50 ${100 - a} 98"/>`;
+      paths += `<path class="hilo" style="animation-delay:${0.5 + i * 0.12}s" d="M${100 - a} 2 Q${50 - (i - 4) * 4} 50 ${a} 98"/>`;
+    }
+    svg.innerHTML = paths;
+    wrap.classList.add('completado');
+    const sal = wrap.querySelector('.juego-saltar');
+    if (sal) sal.style.display = 'none';
+    this.reproducirSonido('chime');
+  }
+
+  avisarJuego() {
+    if (!this.juegoEl) return;
+    const pie = this.juegoEl.querySelector('.juego-pie');
+    if (pie) { pie.classList.remove('aviso'); void pie.offsetWidth; pie.classList.add('aviso'); }
+  }
+
+  // ----- Infografía resumen -----
+  abrirResumen() {
+    const data = window.PIZARRA_DATA;
+    const t = document.getElementById('summary-table');
+    t.innerHTML = '<thead><tr><th>Factor</th><th>Vía</th><th>Qué hace</th></tr></thead><tbody>' +
+      data.RESUMEN.map(r => `<tr class="${r.via === '—' ? 'inexistente' : ''}"><td><b>${r.rom}</b> · ${r.nombre}</td><td>${r.via}</td><td>${r.que}</td></tr>`).join('') + '</tbody>';
+    document.getElementById('summary-modal').classList.add('active');
+    this.reproducirSonido('pop');
+  }
+
+  cerrarResumen() {
+    const m = document.getElementById('summary-modal');
+    if (m) m.classList.remove('active');
   }
 
   renderizarCallout(config) {
@@ -608,7 +717,7 @@ class PizarraEngine {
       // Capa de animación continua (idle)
       const innerEl = document.createElement('div');
       const animCls = p.anim ? `anim-${p.anim}` : 'anim-float';
-      innerEl.className = `stage-character-inner ${animCls}`;
+      innerEl.className = `stage-character-inner ${animCls}${p.tachado ? ' tachado' : ''}`;
 
       const imgSrc = data.ASSETS[p.img];
       const imgEl = document.createElement('img');
@@ -719,6 +828,7 @@ class PizarraEngine {
       if (paso.shakeStage) this.aplicarShakeStage();
       if (paso.burst) this.crearParticulas(paso.burst);
       this.renderizarDecorados(paso.decorado || null);
+      this.renderizarMapa(paso.mapa || null);
       this.renderizarPersonajesPaso(paso.personajes || [], est);
 
       // Si el paso tiene un cartel destacado / flecha indicadora
@@ -793,6 +903,7 @@ class PizarraEngine {
       return;
     }
 
+    if (this.juegoBloqueo) { this.avisarJuego(); return; }
     this.reproducirSonido('click');
     const est = window.PIZARRA_DATA.ESTACIONES[this.currentStationIndex];
     if (this.currentLineIndex < est.narracion.length - 1) {
@@ -837,16 +948,19 @@ class PizarraEngine {
     if (titleEl) titleEl.textContent = p.nombre;
     const fichaEl = document.getElementById('modal-char-ficha');
     if (fichaEl) {
-      if (p.ficha) {
-        fichaEl.innerHTML =
-          `<div class="ficha-row"><span class="ficha-k">Qué hace</span><span class="ficha-v">${p.ficha.que}</span></div>` +
-          `<div class="ficha-row"><span class="ficha-k">Dónde interviene</span><span class="ficha-v">${p.ficha.donde}</span></div>` +
-          `<div class="ficha-row"><span class="ficha-k">Patologías</span><span class="ficha-v">${p.ficha.patologia}</span></div>`;
-      } else {
-        fichaEl.innerHTML = p.desc ? `<div class="ficha-row"><span class="ficha-v">${p.desc}</span></div>` : '';
+      const f = p.ficha;
+      let html = '';
+      if (f) {
+        if (f.nota) html += `<div class="ficha-nota">${f.nota}</div>`;
+        (f.items || []).forEach(it => {
+          html += `<div class="ficha-row"><span class="ficha-k">${it.ic ? it.ic + ' ' : ''}${it.k}</span><span class="ficha-v">${it.v}</span></div>`;
+        });
+        if (f.leyenda) html += `<div class="ficha-leyenda">${f.leyenda}</div>`;
+      } else if (p.desc) {
+        html = `<div class="ficha-row"><span class="ficha-v">${p.desc}</span></div>`;
       }
+      fichaEl.innerHTML = html;
     }
-
     modal.classList.add('active');
   }
 
@@ -893,6 +1007,11 @@ class PizarraEngine {
         e.stopPropagation();
         this.retrocederNarracion();
       });
+    }
+
+    const sm = document.getElementById('summary-modal');
+    if (sm) {
+      sm.addEventListener('click', (ev) => { if (ev.target === sm || ev.target.id === 'btn-close-summary') this.cerrarResumen(); });
     }
 
     // Cerrar modal personaje
@@ -945,6 +1064,11 @@ class PizarraEngine {
         if (this.introScreen && this.introScreen.style.display !== 'none') return;
       }
 
+      const sm2 = document.getElementById('summary-modal');
+      if (sm2 && sm2.classList.contains('active')) {
+        if (e.key === 'Escape') { e.preventDefault(); this.cerrarResumen(); }
+        return;
+      }
       if (e.key === 'ArrowLeft' || e.key === 'Backspace' || e.key === 'Escape') {
         if (isCharModalOpen) {
           e.preventDefault();
