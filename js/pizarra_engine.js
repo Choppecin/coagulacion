@@ -288,7 +288,6 @@ class PizarraEngine {
     if (this.stageDecorations) this.stageDecorations.innerHTML = '';
     this.cerrarFichaPersonaje();
     this.renderizarMapa(null);
-    this.juegoBloqueo = false;
     this.actualizarUI();
     this.actualizarLineaConectora();
 
@@ -411,10 +410,9 @@ class PizarraEngine {
   renderizarDecorados(decoradoTipo) {
     if (!this.stageDecorations) return;
     this.stageDecorations.innerHTML = '';
-    this.juegoBloqueo = false;
     if (!decoradoTipo) return;
 
-    if (decoradoTipo === 'portada') {
+    if (decoradoTipo === 'portada' || decoradoTipo === 'portada_nota') {
       const box = document.createElement('div');
       box.className = 'portada-decor';
       box.innerHTML = `
@@ -431,7 +429,8 @@ class PizarraEngine {
           </g>
         </svg>
         <button class="portada-btn" type="button">Empezar</button>`;
-      box.querySelector('.portada-btn').addEventListener('click', (ev) => {
+      if (decoradoTipo === 'portada_nota') box.querySelector('.portada-btn').remove();
+      else box.querySelector('.portada-btn').addEventListener('click', (ev) => {
         ev.stopPropagation();
         this.avanzarNarracion();
       });
@@ -449,8 +448,6 @@ class PizarraEngine {
           <div class="path-desc">🧱 Coagulamos de más: trombos, infarto, ictus</div>
         </div>`;
       this.stageDecorations.appendChild(banner);
-    } else if (decoradoTipo === 'juego_zonas') {
-      this.renderizarJuego();
     } else if (decoradoTipo === 'final') {
       const box = document.createElement('div');
       box.className = 'final-botones';
@@ -507,122 +504,6 @@ class PizarraEngine {
     el.innerHTML = html;
     el.style.display = 'block';
     this._mapaPrev = new Set(m.factores);
-  }
-
-  // ----- Minijuego: ¿dónde actúa? (arrastrar fichas a su zona; pointer events) -----
-  renderizarJuego() {
-    const data = window.PIZARRA_DATA;
-    const J = data.JUEGO;
-    this.juegoBloqueo = true;
-    this.juegoColocadas = 0;
-    const wrap = document.createElement('div');
-    wrap.className = 'juego-wrap';
-    wrap.innerHTML = `
-      <div class="juego-zonas">
-        ${J.zonas.map(z => `<div class="juego-zona ${z.id}" data-zona="${z.id}"><div class="jz-titulo">${z.nombre}</div><div class="jz-desc">${z.desc}</div><div class="jz-slots"></div></div>`).join('')}
-      </div>
-      <div class="juego-bandeja"></div>
-      <div class="juego-pie"><span class="juego-contador">0 / ${J.fichas.length}</span><button class="juego-saltar" type="button">Saltar</button></div>
-      <svg class="juego-fibrina" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
-      <div class="juego-exito">¡Coágulo formado!</div>`;
-    this.stageDecorations.appendChild(wrap);
-    this.juegoEl = wrap;
-
-    const bandeja = wrap.querySelector('.juego-bandeja');
-    const fichas = J.fichas.slice();
-    for (let i = fichas.length - 1; i > 0; i--) {
-      const r = (i * 7 + 3) % (i + 1);
-      [fichas[i], fichas[r]] = [fichas[r], fichas[i]];
-    }
-    fichas.forEach(f => {
-      const chip = document.createElement('div');
-      chip.className = 'juego-ficha';
-      chip.dataset.key = f.key;
-      chip.dataset.zona = f.zona;
-      chip.innerHTML = `<img src="${data.ASSETS[f.img]}" alt="Factor ${f.rom}" draggable="false"><span>${f.rom}</span>`;
-      this.activarFicha(chip, wrap);
-      bandeja.appendChild(chip);
-    });
-    wrap.querySelector('.juego-saltar').addEventListener('click', (ev) => {
-      ev.stopPropagation();
-      wrap.querySelectorAll('.juego-ficha:not(.colocada)').forEach(c => this.juegoColocar(c, c.dataset.zona, wrap));
-    });
-  }
-
-  activarFicha(chip, wrap) {
-    let drag = null;
-    chip.addEventListener('pointerdown', (e) => {
-      if (chip.classList.contains('colocada') || chip.classList.contains('error')) return;
-      e.preventDefault();
-      try { chip.setPointerCapture(e.pointerId); } catch (err) {}
-      drag = { sx: e.clientX, sy: e.clientY };
-      chip.classList.add('arrastrando');
-      chip.style.transition = 'none';
-    });
-    chip.addEventListener('pointermove', (e) => {
-      if (!drag) return;
-      chip.style.transform = `translate(${e.clientX - drag.sx}px, ${e.clientY - drag.sy}px) scale(1.15)`;
-    });
-    const soltar = (e) => {
-      if (!drag) return;
-      drag = null;
-      chip.classList.remove('arrastrando');
-      try { chip.releasePointerCapture(e.pointerId); } catch (err) {}
-      const els = document.elementsFromPoint(e.clientX, e.clientY);
-      const zona = els.find(n => n.classList && n.classList.contains('juego-zona'));
-      if (zona && zona.dataset.zona === chip.dataset.zona) {
-        this.juegoColocar(chip, zona.dataset.zona, wrap);
-      } else if (zona) {
-        this.reproducirSonido('whoosh_out');
-        chip.classList.add('error');
-        setTimeout(() => {
-          chip.classList.remove('error');
-          chip.style.transition = 'transform 0.3s ease';
-          chip.style.transform = '';
-        }, 480);
-      } else {
-        chip.style.transition = 'transform 0.3s ease';
-        chip.style.transform = '';
-      }
-    };
-    chip.addEventListener('pointerup', soltar);
-    chip.addEventListener('pointercancel', soltar);
-  }
-
-  juegoColocar(chip, zonaId, wrap) {
-    const slots = wrap.querySelector(`.juego-zona[data-zona="${zonaId}"] .jz-slots`);
-    if (!slots || chip.classList.contains('colocada')) return;
-    chip.style.transition = 'none';
-    chip.style.transform = '';
-    chip.classList.add('colocada');
-    slots.appendChild(chip);
-    this.reproducirSonido('pop');
-    this.juegoColocadas = (this.juegoColocadas || 0) + 1;
-    const total = window.PIZARRA_DATA.JUEGO.fichas.length;
-    wrap.querySelector('.juego-contador').textContent = `${this.juegoColocadas} / ${total}`;
-    if (this.juegoColocadas >= total) this.juegoCompletar(wrap);
-  }
-
-  juegoCompletar(wrap) {
-    this.juegoBloqueo = false;
-    const svg = wrap.querySelector('.juego-fibrina');
-    let paths = '';
-    for (let i = 0; i < 9; i++) {
-      const a = 4 + i * 11.5;
-      paths += `<path class="hilo" style="animation-delay:${i * 0.12}s" d="M${a} 2 Q${50 + (i - 4) * 4} 50 ${100 - a} 98"/>`;
-      paths += `<path class="hilo" style="animation-delay:${0.5 + i * 0.12}s" d="M${100 - a} 2 Q${50 - (i - 4) * 4} 50 ${a} 98"/>`;
-    }
-    svg.innerHTML = paths;
-    wrap.classList.add('completado');
-    const sal = wrap.querySelector('.juego-saltar');
-    if (sal) sal.style.display = 'none';
-    this.reproducirSonido('chime');
-  }
-
-  avisarJuego() {
-    if (!this.juegoEl) return;
-    const pie = this.juegoEl.querySelector('.juego-pie');
-    if (pie) { pie.classList.remove('aviso'); void pie.offsetWidth; pie.classList.add('aviso'); }
   }
 
   // ----- Infografía resumen -----
@@ -903,7 +784,6 @@ class PizarraEngine {
       return;
     }
 
-    if (this.juegoBloqueo) { this.avisarJuego(); return; }
     this.reproducirSonido('click');
     const est = window.PIZARRA_DATA.ESTACIONES[this.currentStationIndex];
     if (this.currentLineIndex < est.narracion.length - 1) {

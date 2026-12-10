@@ -1191,34 +1191,6 @@ html, body {
 .mapa-todas { margin-top: 6px; display: none; align-items: center; justify-content: center; gap: 8px; background: rgba(8,12,20,0.88); border: 2px dashed #e2e8f0; border-radius: 10px; padding: 4px 10px; color: #e2e8f0; font-size: 12px; font-weight: 700; }
 .mapa-todas.activa { display: flex; }
 
-/* Minijuego */
-.juego-wrap { position: absolute; top: 9%; left: 50%; transform: translateX(-50%); width: min(1100px, 94vw); height: 56vh; display: flex; flex-direction: column; gap: 10px; pointer-events: none; font-family: var(--font-family); }
-.juego-zonas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; flex: 1; min-height: 0; }
-.juego-zona { pointer-events: auto; background: rgba(8,12,20,0.86); border: 2.5px dashed; border-radius: 14px; padding: 8px; display: flex; flex-direction: column; min-height: 0; }
-.juego-zona.extrinseca { border-color: #fb923c; } .juego-zona.intrinseca { border-color: #2dd4bf; } .juego-zona.comun { border-color: #facc15; } .juego-zona.todas { border-color: #e2e8f0; }
-.jz-titulo { font-weight: 800; font-size: clamp(13px, 1.6vw, 19px); text-transform: uppercase; text-align: center; color: #f8fafc; }
-.jz-desc { font-size: clamp(11px, 1.1vw, 13px); color: #94a3b8; text-align: center; }
-.jz-slots { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; align-content: flex-start; margin-top: 6px; overflow: hidden; }
-.juego-bandeja { pointer-events: auto; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 6px; background: rgba(8,12,20,0.7); border-radius: 12px; min-height: 84px; }
-.juego-ficha { touch-action: none; user-select: none; cursor: grab; display: flex; flex-direction: column; align-items: center; width: 62px; background: rgba(30,41,59,0.95); border: 2px solid rgba(255,255,255,0.3); border-radius: 10px; padding: 3px; position: relative; z-index: 5; }
-.juego-ficha img { width: 46px; height: 46px; object-fit: contain; pointer-events: none; }
-.juego-ficha span { font-size: 13px; font-weight: 800; color: #f8fafc; }
-.juego-ficha.arrastrando { cursor: grabbing; z-index: 400; box-shadow: 0 12px 28px rgba(0,0,0,0.7); }
-.juego-ficha.colocada { cursor: default; border-color: #4ade80; box-shadow: 0 0 16px rgba(74,222,128,0.9); animation: badgePop 0.5s ease both; width: 54px; }
-.juego-ficha.colocada img { width: 36px; height: 36px; }
-.juego-ficha.error { border-color: #ef4444; animation: juegoShake 0.45s ease; }
-@keyframes juegoShake { 0%,100% { margin-left: 0; } 20% { margin-left: -10px; } 40% { margin-left: 10px; } 60% { margin-left: -8px; } 80% { margin-left: 8px; } }
-.juego-pie { pointer-events: auto; display: flex; justify-content: space-between; align-items: center; color: #f8fafc; font-weight: 700; }
-.juego-pie.aviso { animation: juegoShake 0.45s ease; color: #facc15; }
-.juego-saltar { cursor: pointer; background: rgba(18,18,22,0.9); color: #f8fafc; border: 1px solid rgba(255,255,255,0.3); border-radius: 8px; padding: 6px 18px; font-size: 14px; font-family: var(--font-family); }
-.juego-fibrina { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
-.juego-fibrina .hilo { fill: none; stroke: #f8fafc; stroke-width: 0.7; stroke-linecap: round; stroke-dasharray: 160; stroke-dashoffset: 160; filter: drop-shadow(0 0 3px #facc15); }
-.juego-wrap.completado .juego-fibrina { opacity: 0.9; }
-.juego-wrap.completado .juego-fibrina .hilo { animation: hiloTeje 1.4s ease forwards; }
-@keyframes hiloTeje { to { stroke-dashoffset: 0; } }
-.juego-exito { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%) scale(0.6); opacity: 0; background: rgba(8,12,20,0.92); border: 2px solid #facc15; color: #facc15; font-size: clamp(22px, 3vw, 36px); font-weight: 800; padding: 12px 28px; border-radius: 16px; pointer-events: none; transition: all 0.5s ease 1.2s; }
-.juego-wrap.completado .juego-exito { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-
 /* Resumen */
 #summary-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 300; display: none; align-items: center; justify-content: center; }
 #summary-modal.active { display: flex; }

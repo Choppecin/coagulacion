@@ -28,8 +28,7 @@ window.PIZARRA_DATA = {
   "A12": "imagenes/assets/A12_factorX.png",
   "A13": "imagenes/assets/A13_factorXI.png",
   "A14": "imagenes/assets/A14_factorXII.png",
-  "A15": "imagenes/assets/A15_factorXIII.png",
-  "A16": "imagenes/assets/A16_von_willebrand.png"
+  "A15": "imagenes/assets/A15_factorXIII.png"
 },
 
   // Mapa de zonas: en qué vía se coloca cada factor
@@ -94,106 +93,6 @@ window.PIZARRA_DATA = {
     "img": "A15",
     "rom": "XIII"
   }
-},
-
-  // Minijuego S17
-  JUEGO: {
-  "zonas": [
-    {
-      "id": "extrinseca",
-      "nombre": "Vía extrínseca",
-      "desc": "Arranca con algo de fuera"
-    },
-    {
-      "id": "intrinseca",
-      "nombre": "Vía intrínseca",
-      "desc": "Arranca con algo de dentro"
-    },
-    {
-      "id": "comun",
-      "nombre": "Vía común",
-      "desc": "Aquí se fabrica la fibrina"
-    },
-    {
-      "id": "todas",
-      "nombre": "Todas las vías",
-      "desc": "Pega a los demás"
-    }
-  ],
-  "fichas": [
-    {
-      "key": "I",
-      "rom": "I",
-      "img": "A01",
-      "zona": "comun"
-    },
-    {
-      "key": "II",
-      "rom": "II",
-      "img": "A03",
-      "zona": "comun"
-    },
-    {
-      "key": "III",
-      "rom": "III",
-      "img": "A05",
-      "zona": "extrinseca"
-    },
-    {
-      "key": "IV",
-      "rom": "IV",
-      "img": "A06",
-      "zona": "todas"
-    },
-    {
-      "key": "V",
-      "rom": "V",
-      "img": "A07",
-      "zona": "comun"
-    },
-    {
-      "key": "VII",
-      "rom": "VII",
-      "img": "A09",
-      "zona": "extrinseca"
-    },
-    {
-      "key": "VIII",
-      "rom": "VIII",
-      "img": "A10",
-      "zona": "intrinseca"
-    },
-    {
-      "key": "IX",
-      "rom": "IX",
-      "img": "A11",
-      "zona": "intrinseca"
-    },
-    {
-      "key": "X",
-      "rom": "X",
-      "img": "A12",
-      "zona": "comun"
-    },
-    {
-      "key": "XI",
-      "rom": "XI",
-      "img": "A13",
-      "zona": "intrinseca"
-    },
-    {
-      "key": "XII",
-      "rom": "XII",
-      "img": "A14",
-      "zona": "intrinseca"
-    },
-    {
-      "key": "XIII",
-      "rom": "XIII",
-      "img": "A15",
-      "zona": "comun"
-    }
-  ]
 },
 
   // Infografía resumen (S19)
@@ -289,6 +188,7 @@ window.PIZARRA_DATA = {
       narracion: [
         // S00
         "¿Qué ocurre desde que nos hacemos una herida hasta que deja de sangrar?",
+        "Me he tomado la licencia de explicar algo de la cascada de coagulación porque ya que puedo hacerlo interactivo es mucho más divertido y así aprendo más. Aún así la información pedida en el trabajo está toda.",
         // S01
         "Imaginemos que nos cortamos con un folio. Un corte pequeñito, pero ya hemos roto un vaso sanguíneo, y por ahí se nos escapa la sangre.",
         "Para pararlo, el cuerpo pone en marcha la hemostasia: el conjunto de procesos que detienen una hemorragia. Tiene cuatro fases: la vasoconstricción, la hemostasia primaria, la hemostasia secundaria o coagulación y la fibrinólisis.",
@@ -350,11 +250,9 @@ window.PIZARRA_DATA = {
         "Dónde interviene: en el último paso. La trombina lo activa y él une los hilos de fibrina entre sí para que el coágulo sea firme y no se deshaga.",
         "Si falla: déficit congénito o adquirido de XIII, con el TP y el TTPa normales.",
         // S17
-        "Ahora te toca a ti. Arrastra cada factor a la zona del mapa donde trabaja.",
-        // S18
         "Cuando el vaso ya se ha reparado, el coágulo sobra. Ahí empieza la fibrinólisis: la plasmina corta la fibrina y el coágulo se disuelve. Los restos se llaman productos de degradación de la fibrina, y el más famoso es el dímero D.",
         "Porque la coagulación es un equilibrio: si falta algún factor, sangramos de más, como en las hemofilias; y si sobra o no se apaga, coagulamos de más y aparecen trombos, que pueden acabar en un infarto o un ictus.",
-        // S19
+        // S18
         "Con todo esto acabamos el proceso de la coagulación. Muchas gracias.",
       ],
 
@@ -368,6 +266,12 @@ window.PIZARRA_DATA = {
                         "y": 0.4,
                         "tipo": "gold"
                 },
+                "personajes": []
+        },
+        {
+                "fondo": "F01",
+                "overlay": null,
+                "decorado": "portada_nota",
                 "personajes": []
         },
         {
@@ -1698,29 +1602,17 @@ window.PIZARRA_DATA = {
                                         ],
                                         "leyenda": "🩸 sangrado = falta o no funciona · 🧱 trombosis = sobra o no se apaga"
                                 },
-                                "x": 0.22,
+                                "x": 0.4,
                                 "y": 0.3,
-                                "scale": 1.2,
+                                "scale": 1.35,
                                 "entra": "pop",
-                                "anim": "float",
-                                "sinBadge": true
-                        },
-                        {
-                                "id": "vw",
-                                "img": "A16",
-                                "nombre": "Factor de von Willebrand",
-                                "desc": "El guardaespaldas del factor VIII",
-                                "x": 0.55,
-                                "y": 0.3,
-                                "scale": 1.2,
-                                "entra": "slideRight",
                                 "anim": "float",
                                 "sinBadge": true
                         }
                 ],
                 "callout": {
-                        "texto": "VON WILLEBRAND PROTEGE AL VIII",
-                        "x": 0.55,
+                        "texto": "FACTOR VIII + VON WILLEBRAND (GUARDAESPALDAS)",
+                        "x": 0.4,
                         "y": 0.49,
                         "flechaDir": "up",
                         "delay": 550
@@ -2635,13 +2527,6 @@ window.PIZARRA_DATA = {
                                 "sinBadge": true
                         }
                 ]
-        },
-        {
-                "fondo": "F05",
-                "overlay": null,
-                "fondoAnim": "slide-up",
-                "decorado": "juego_zonas",
-                "personajes": []
         },
         {
                 "fondo": "F09",

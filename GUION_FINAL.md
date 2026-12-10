@@ -2,6 +2,7 @@
 
 ## S00 · Portada
 Narración: «¿Qué ocurre desde que nos hacemos una herida hasta que deja de sangrar?»
+Narración: «Me he tomado la licencia de explicar algo de la cascada de coagulación porque ya que puedo hacerlo interactivo es mucho más divertido y así aprendo más. Aún así la información pedida en el trabajo está toda.»
 Imagen: una gota de sangre y una tirita · botón «Empezar».
 
 ## S01 · La herida
@@ -84,15 +85,11 @@ Imagen: la tarjeta del VI sale tachada.
 2. «Dónde interviene: en el último paso. La trombina lo activa y él une los hilos de fibrina entre sí para que el coágulo sea firme y no se deshaga.»
 3. «Si falla: déficit congénito o adquirido de XIII, con el TP y el TTPa normales.»
 
-## S17 · Minijuego: ¿dónde actúa?
-«Ahora te toca a ti. Arrastra cada factor a la zona del mapa donde trabaja.»
-Dirección: 12 fichas (sin el VI) y 4 zonas: extrínseca (III, VII), intrínseca (XII, XI, IX, VIII), común (X, V, II, I, XIII) y «todas» (IV calcio) · acierto → se ilumina · fallo → tiembla · al completarlo, la fibrina se teje sobre la herida. Debe funcionar con ratón y con dedo (pointer events), y tener botón «Saltar».
-
-## S18 · La fibrinólisis
+## S17 · La fibrinólisis
 1. «Cuando el vaso ya se ha reparado, el coágulo sobra. Ahí empieza la fibrinólisis: la plasmina corta la fibrina y el coágulo se disuelve. Los restos se llaman productos de degradación de la fibrina, y el más famoso es el dímero D.»
 2. «Porque la coagulación es un equilibrio: si falta algún factor, sangramos de más, como en las hemofilias; y si sobra o no se apaga, coagulamos de más y aparecen trombos, que pueden acabar en un infarto o un ictus.»
 
-## S19 · Final
+## S18 · Final
 «Con todo esto acabamos el proceso de la coagulación. Muchas gracias.»
 Botones: «Reiniciar» y «Ver infografía resumen» (tabla con los 13 factores: nombre, vía, qué hace en una línea).
 
