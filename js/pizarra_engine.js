@@ -416,18 +416,6 @@ class PizarraEngine {
       const box = document.createElement('div');
       box.className = 'portada-decor';
       box.innerHTML = `
-        <svg class="portada-gota" viewBox="0 0 100 130" width="150" height="195" aria-hidden="true">
-          <path d="M50 6 C50 6 12 56 12 84 a38 38 0 0 0 76 0 C88 56 50 6 50 6 Z" fill="#e11d48" stroke="#9f1239" stroke-width="4"/>
-          <path d="M30 80 a20 20 0 0 0 14 22" fill="none" stroke="#fda4af" stroke-width="6" stroke-linecap="round"/>
-        </svg>
-        <svg class="portada-tirita" viewBox="0 0 200 70" width="260" height="91" aria-hidden="true">
-          <g transform="rotate(-14 100 35)">
-            <rect x="8" y="12" width="184" height="46" rx="23" fill="#f5c9a0" stroke="#c28e5c" stroke-width="3"/>
-            <rect x="72" y="12" width="56" height="46" fill="#fde7cf" stroke="#c28e5c" stroke-width="2"/>
-            <circle cx="30" cy="25" r="2.5" fill="#c28e5c"/><circle cx="30" cy="45" r="2.5" fill="#c28e5c"/>
-            <circle cx="170" cy="25" r="2.5" fill="#c28e5c"/><circle cx="170" cy="45" r="2.5" fill="#c28e5c"/>
-          </g>
-        </svg>
         <button class="portada-btn" type="button">Empezar</button>`;
       if (decoradoTipo === 'portada_nota') box.querySelector('.portada-btn').remove();
       else box.querySelector('.portada-btn').addEventListener('click', (ev) => {

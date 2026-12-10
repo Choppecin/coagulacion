@@ -28,7 +28,10 @@ window.PIZARRA_DATA = {
   "A12": "imagenes/assets/A12_factorX.png",
   "A13": "imagenes/assets/A13_factorXI.png",
   "A14": "imagenes/assets/A14_factorXII.png",
-  "A15": "imagenes/assets/A15_factorXIII.png"
+  "A15": "imagenes/assets/A15_factorXIII.png",
+  "A21": "imagenes/assets/A21_plasmina.png",
+  "A26": "imagenes/assets/A26_gota_tirita.png",
+  "A27": "imagenes/assets/A27_dimero_D.png"
 },
 
   // Mapa de zonas: en qué vía se coloca cada factor
@@ -263,16 +266,42 @@ window.PIZARRA_DATA = {
                 "decorado": "portada",
                 "burst": {
                         "x": 0.5,
-                        "y": 0.4,
+                        "y": 0.3,
                         "tipo": "gold"
                 },
-                "personajes": []
+                "personajes": [
+                        {
+                                "id": "gota",
+                                "img": "A26",
+                                "nombre": "Gota y tirita",
+                                "desc": "Una herida: se rompe un vaso y se escapa la sangre",
+                                "x": 0.5,
+                                "y": 0.28,
+                                "scale": 1.45,
+                                "entra": "pop",
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ]
         },
         {
                 "fondo": "F01",
                 "overlay": null,
                 "decorado": "portada_nota",
-                "personajes": []
+                "personajes": [
+                        {
+                                "id": "gota",
+                                "img": "A26",
+                                "nombre": "Gota y tirita",
+                                "desc": "Una herida: se rompe un vaso y se escapa la sangre",
+                                "x": 0.5,
+                                "y": 0.28,
+                                "scale": 1.45,
+                                "entra": null,
+                                "anim": "float",
+                                "sinBadge": true
+                        }
+                ]
         },
         {
                 "fondo": "F03",
@@ -2534,17 +2563,35 @@ window.PIZARRA_DATA = {
                 "fondoAnim": "slide-up",
                 "burst": {
                         "x": 0.5,
-                        "y": 0.4,
+                        "y": 0.3,
                         "tipo": "gold"
                 },
-                "personajes": [],
-                "callout": {
-                        "texto": "PLASMINA · FIBRINÓLISIS",
-                        "x": 0.5,
-                        "y": 0.33,
-                        "flechaDir": "up",
-                        "delay": 550
-                }
+                "personajes": [
+                        {
+                                "id": "plasmina",
+                                "img": "A21",
+                                "nombre": "Plasmina",
+                                "desc": "Corta la fibrina: fibrinólisis",
+                                "x": 0.3,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": "pop",
+                                "anim": "float",
+                                "sinBadge": false
+                        },
+                        {
+                                "id": "dimeroD",
+                                "img": "A27",
+                                "nombre": "Dímero D",
+                                "desc": "Resto de la fibrina; se mide en sangre",
+                                "x": 0.7,
+                                "y": 0.3,
+                                "scale": 1.35,
+                                "entra": "slideRight",
+                                "anim": "float",
+                                "sinBadge": false
+                        }
+                ]
         },
         {
                 "fondo": "F09",
