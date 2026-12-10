@@ -1201,3 +1201,49 @@ html, body {
 #summary-table th { text-align: left; color: #facc15; padding: 6px 8px; border-bottom: 2px solid rgba(255,255,255,0.2); }
 #summary-table td { padding: 7px 8px; border-bottom: 1px solid rgba(255,255,255,0.08); vertical-align: top; }
 #summary-table tr.inexistente td { color: #94a3b8; text-decoration: line-through; }
+
+
+/* ==========================================================================
+   LISTA DE FACTORES, PATOLOGÍAS, STOP Y ESQUEMA DE LA CASCADA
+   ========================================================================== */
+.lista-factores, .pat-grid { position: absolute; top: 9%; left: 50%; transform: translateX(-50%); width: min(980px, 94vw); display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; pointer-events: auto; font-family: var(--font-family); }
+.lista-item, .pat-item { display: flex; align-items: center; gap: 10px; background: rgba(8, 12, 20, 0.92); border: 2px solid rgba(250, 204, 21, 0.6); border-radius: 12px; padding: 9px 14px; color: #f1f5f9; font-size: clamp(14px, 1.5vw, 17px); text-align: left; }
+.lista-item b, .pat-item b { color: #facc15; font-size: clamp(18px, 2vw, 24px); min-width: 3.1ch; font-weight: 800; }
+.pat-item { cursor: pointer; font-family: var(--font-family); transition: transform 0.15s ease, border-color 0.15s ease; }
+.pat-item:hover { transform: translateY(-2px); border-color: #38bdf8; }
+.lista-item.tachado span, .pat-item.tachado span { text-decoration: line-through; opacity: 0.6; }
+.lista-item.tachado b, .pat-item.tachado b { text-decoration: line-through; opacity: 0.6; }
+.pat-item.freno { border-color: rgba(239, 68, 68, 0.8); }
+
+.stop-badge { --h: 300px; width: min(var(--h), 38vh); height: min(var(--h), 38vh); max-width: 60vw; max-height: 60vw; background: #ffffff; display: flex; align-items: center; justify-content: center; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); filter: drop-shadow(0 14px 28px rgba(0,0,0,0.7)); }
+.stop-badge span { width: 90%; height: 90%; background: #dc2626; color: #ffffff; display: flex; align-items: center; justify-content: center; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); font-family: var(--font-family); font-weight: 900; font-size: calc(min(var(--h), 38vh) * 0.24); letter-spacing: 0.04em; }
+
+.casc { position: absolute; top: 7%; left: 50%; transform: translateX(-50%); width: min(1040px, 95vw); display: flex; flex-direction: column; gap: 6px; font-family: var(--font-family); pointer-events: auto; }
+.casc-fila { display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(8, 12, 20, 0.9); border-radius: 14px; padding: 8px 12px; flex-wrap: wrap; border-left: 10px solid; }
+.casc-fila.arranque { border-color: #fb923c; } .casc-fila.amplif { border-color: #2dd4bf; } .casc-fila.remate { border-color: #facc15; }
+.casc-fase { flex-basis: 150px; color: #f1f5f9; font-weight: 800; font-size: clamp(14px, 1.6vw, 18px); text-align: left; }
+.casc-nodo { background: #1e293b; border: 2px solid rgba(255,255,255,0.25); border-radius: 10px; padding: 6px 12px; text-align: center; color: #f8fafc; min-width: 120px; }
+.casc-nodo b { display: block; font-size: clamp(16px, 1.9vw, 22px); color: #facc15; }
+.casc-nodo small { display: block; font-size: clamp(11px, 1.2vw, 14px); color: #cbd5e1; }
+.casc-flecha { width: 34px; height: 4px; background: #f8fafc; position: relative; flex: none; margin-right: 8px; }
+.casc-flecha::after { content: ''; position: absolute; right: -8px; top: -7px; border-left: 12px solid #f8fafc; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+.casc-bajada { color: #f8fafc; text-align: center; font-weight: 700; font-size: clamp(12px, 1.3vw, 15px); }
+.casc-bajada::before { content: ''; display: inline-block; margin-right: 8px; vertical-align: middle; border-top: 10px solid #f8fafc; border-left: 7px solid transparent; border-right: 7px solid transparent; }
+.casc-freno { display: flex; align-items: center; justify-content: center; gap: 12px; background: rgba(8, 12, 20, 0.9); border: 2px solid #dc2626; border-radius: 14px; padding: 6px 12px; color: #f8fafc; }
+.casc-freno b { color: #fca5a5; font-size: clamp(15px, 1.7vw, 20px); }
+.casc-freno small { font-size: clamp(12px, 1.3vw, 15px); }
+.casc-stop { background: #dc2626; color: #fff; font-weight: 900; font-size: 13px; padding: 4px 8px; border: 2px solid #fff; border-radius: 6px; }
+@media (max-width: 760px) {
+  .casc-fase { flex-basis: 100%; }
+  .casc-nodo { min-width: 90px; padding: 4px 8px; }
+  .casc-flecha { width: 20px; }
+  .lista-factores, .pat-grid { grid-template-columns: repeat(2, 1fr); top: 8%; gap: 6px; }
+  .lista-item, .pat-item { padding: 6px 8px; font-size: 12px; }
+}
+
+.ficha-k { display: flex; align-items: center; gap: 7px; }
+.ficha-leyenda { display: flex; flex-direction: column; gap: 6px; }
+.ficha-leyenda span { display: inline-flex; align-items: center; gap: 7px; }
+.ficha-mark { display: inline-block; width: 12px; height: 12px; flex: none; }
+.ficha-mark.sang { background: #ef6b4d; border-radius: 50%; }
+.ficha-mark.tromb { background: #17a99d; border-radius: 2px; }

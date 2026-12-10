@@ -412,30 +412,60 @@ class PizarraEngine {
     this.stageDecorations.innerHTML = '';
     if (!decoradoTipo) return;
 
-    if (decoradoTipo === 'portada' || decoradoTipo === 'portada_nota') {
+    if (decoradoTipo === 'portada') {
       const box = document.createElement('div');
       box.className = 'portada-decor';
       box.innerHTML = `
         <button class="portada-btn" type="button">Empezar</button>`;
-      if (decoradoTipo === 'portada_nota') box.querySelector('.portada-btn').remove();
-      else box.querySelector('.portada-btn').addEventListener('click', (ev) => {
+      box.querySelector('.portada-btn').addEventListener('click', (ev) => {
         ev.stopPropagation();
         this.avanzarNarracion();
       });
       this.stageDecorations.appendChild(box);
-    } else if (decoradoTipo === 'equilibrio') {
-      const banner = document.createElement('div');
-      banner.className = 'two-paths-banner';
-      banner.innerHTML = `
-        <div class="path-badge innata">
-          <div class="path-title">Falta algún factor</div>
-          <div class="path-desc">🩸 Sangramos de más (hemofilias)</div>
-        </div>
-        <div class="path-badge adaptativa">
-          <div class="path-title">Sobra o no se apaga</div>
-          <div class="path-desc">🧱 Coagulamos de más: trombos, infarto, ictus</div>
-        </div>`;
-      this.stageDecorations.appendChild(banner);
+    } else if (decoradoTipo === 'lista_factores') {
+      const data = window.PIZARRA_DATA;
+      const box = document.createElement('div');
+      box.className = 'lista-factores';
+      box.innerHTML = data.LISTA_FACTORES.map(f =>
+        `<div class="lista-item${f.tachado ? ' tachado' : ''}"><b>${f.rom}</b><span>${f.nombre}</span></div>`).join('');
+      this.stageDecorations.appendChild(box);
+    } else if (decoradoTipo === 'patologias') {
+      const data = window.PIZARRA_DATA;
+      const est = data.ESTACIONES[this.currentStationIndex];
+      const box = document.createElement('div');
+      box.className = 'pat-grid';
+      data.PATOLOGIAS_GRID.forEach(f => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pat-item' + (f.tachado ? ' tachado' : '');
+        b.innerHTML = `<b>${f.rom}</b><span>${f.nombre}</span>`;
+        b.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          this.abrirFichaPersonaje(Object.assign({}, f, { nombre: f.tarjeta || f.nombre }), est);
+        });
+        box.appendChild(b);
+      });
+      this.stageDecorations.appendChild(box);
+    } else if (decoradoTipo === 'cascada_diagrama') {
+      const box = document.createElement('div');
+      box.className = 'casc';
+      const f = '<span class="casc-flecha"></span>';
+      box.innerHTML = `
+        <div class="casc-fila arranque"><div class="casc-fase">1 · Arranque</div>
+          <div class="casc-nodo"><b>III + VII</b><small>factor tisular y proconvertina</small></div>${f}
+          <div class="casc-nodo"><b>X + V</b><small>protrombinasa</small></div>${f}
+          <div class="casc-nodo"><b>II</b><small>un poco de trombina</small></div></div>
+        <div class="casc-bajada">la trombina enciende</div>
+        <div class="casc-fila amplif"><div class="casc-fase">2 · Amplificación</div>
+          <div class="casc-nodo"><b>XI</b><small>amplificador</small></div>${f}
+          <div class="casc-nodo"><b>IX + VIII</b><small>tenasa</small></div>${f}
+          <div class="casc-nodo"><b>X</b><small>mucho más Xa, vuelve a la protrombinasa</small></div></div>
+        <div class="casc-bajada">explosión de trombina</div>
+        <div class="casc-fila remate"><div class="casc-fase">3 · Remate</div>
+          <div class="casc-nodo"><b>I</b><small>fibrinógeno pasa a fibrina</small></div>${f}
+          <div class="casc-nodo"><b>XIII</b><small>grapa la red</small></div></div>
+        <div class="casc-freno"><span class="casc-stop">STOP</span><b>XIV · Proteína C</b><small>apaga el Va y el VIIIa</small></div>`;
+      this.stageDecorations.appendChild(box);
     } else if (decoradoTipo === 'final') {
       const box = document.createElement('div');
       box.className = 'final-botones';
@@ -590,7 +620,7 @@ class PizarraEngine {
 
       const imgSrc = data.ASSETS[p.img];
       const imgEl = document.createElement('img');
-      imgEl.src = imgSrc;
+      if (imgSrc) imgEl.src = imgSrc;
       imgEl.alt = p.nombre;
 
       // Tamaño duplicado en pantalla para protagonismo visual máximo,
@@ -641,7 +671,16 @@ class PizarraEngine {
       imgEl.style.height = `clamp(${finalMin}px, ${finalVh}vh, ${finalMax}px)`;
       imgEl.style.maxWidth = `${finalMaxW}px`;
 
-      innerEl.appendChild(imgEl);
+      if (p.stop) {
+        // Señal de STOP en CSS. Cuando exista el sprite, sustituir por imagenes/assets/A28_proteina_C.png
+        const stopEl = document.createElement('div');
+        stopEl.className = 'stop-badge';
+        stopEl.style.setProperty('--h', imgEl.style.height || '300px');
+        stopEl.innerHTML = '<span>STOP</span>';
+        innerEl.appendChild(stopEl);
+      } else {
+        innerEl.appendChild(imgEl);
+      }
 
       // Mostrar badge de nombre si no está explícitamente desactivado
       if (!p.sinBadge) {
@@ -812,7 +851,21 @@ class PizarraEngine {
     const imgEl = document.getElementById('modal-char-img');
     const titleEl = document.getElementById('modal-char-title');
 
-    if (imgEl) imgEl.src = window.PIZARRA_DATA.ASSETS[p.img];
+    const prevBox = imgEl ? imgEl.parentElement : null;
+    let sb = document.getElementById('modal-stop-badge');
+    if (sb) sb.remove();
+    const modalSrc = window.PIZARRA_DATA.ASSETS[p.img];
+    if (imgEl) {
+      if (modalSrc) { imgEl.src = modalSrc; imgEl.style.display = ''; } else { imgEl.style.display = 'none'; }
+    }
+    if (p.stop && prevBox) {
+      sb = document.createElement('div');
+      sb.id = 'modal-stop-badge';
+      sb.className = 'stop-badge';
+      sb.style.setProperty('--h', '150px');
+      sb.innerHTML = '<span>STOP</span>';
+      prevBox.appendChild(sb);
+    }
     if (titleEl) titleEl.textContent = p.nombre;
     const fichaEl = document.getElementById('modal-char-ficha');
     if (fichaEl) {
@@ -821,9 +874,10 @@ class PizarraEngine {
       if (f) {
         if (f.nota) html += `<div class="ficha-nota">${f.nota}</div>`;
         (f.items || []).forEach(it => {
-          html += `<div class="ficha-row"><span class="ficha-k">${it.ic ? it.ic + ' ' : ''}${it.k}</span><span class="ficha-v">${it.v}</span></div>`;
+          const marks = (it.ic || '').replace('🩸', '<i class="ficha-mark sang" title="sangrado"></i>').replace('🧱', '<i class="ficha-mark tromb" title="trombosis"></i>');
+          html += `<div class="ficha-row"><span class="ficha-k">${marks}${it.k}</span><span class="ficha-v">${it.v}</span></div>`;
         });
-        if (f.leyenda) html += `<div class="ficha-leyenda">${f.leyenda}</div>`;
+        if (f.leyenda) html += `<div class="ficha-leyenda"><span><i class="ficha-mark sang"></i>sangrado: el factor falta o no funciona</span><span><i class="ficha-mark tromb"></i>trombosis: sobra o no se apaga</span></div>`;
       } else if (p.desc) {
         html = `<div class="ficha-row"><span class="ficha-v">${p.desc}</span></div>`;
       }
@@ -1067,13 +1121,13 @@ class PizarraEngine {
         current: this.currentStationIndex,
         shownIntros: Array.from(this.shownChapterIntros)
       };
-      localStorage.setItem('pizarra_inmuno_save', JSON.stringify(data));
+      localStorage.setItem(window.PIZARRA_SAVE_KEY || 'pizarra_inmuno_save', JSON.stringify(data));
     } catch (e) {}
   }
 
   cargarProgreso() {
     try {
-      const saved = localStorage.getItem('pizarra_inmuno_save');
+      const saved = localStorage.getItem(window.PIZARRA_SAVE_KEY || 'pizarra_inmuno_save');
       if (saved) {
         const data = JSON.parse(saved);
         if (data.visited) this.visitedStations = new Set(data.visited);
