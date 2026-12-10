@@ -597,8 +597,9 @@ html, body {
   width: 100%;
   height: 100%;
   z-index: 10;
-  pointer-events: auto;
+  pointer-events: none;
 }
+.stage-characters-container .stage-character-item { pointer-events: auto; }
 
 .stage-character-item {
   position: absolute;
